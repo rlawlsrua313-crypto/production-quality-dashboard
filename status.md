@@ -8,7 +8,7 @@
 | 2. 집계 | **완료** (2026-12-14) |
 | 3. HTML 생성 | **완료** (2026-12-14) |
 | 4. 검산 | **완료** (2026-12-14) |
-| 5. git 초기화와 첫 커밋 | 진행 중 — git/gh 설치·로그인 확인부터 |
+| 5. git 초기화와 첫 커밋 | **완료** (2026-12-14) — 공개 저장소 생성·push |
 | 6. GitHub Pages 공개 | 대기 |
 
 ## 완료한 일
@@ -35,7 +35,13 @@
 
 - 2026-12-14: GitHub 준비 — winget으로 Git 2.56.1, GitHub CLI 2.106.1 설치, VSCode 재시작 후 동작 확인
   - git config --global user.name / user.email 미설정 → 사용자에게 값 요청
-  - gh auth status: 로그인 안 됨 → 사용자가 터미널에서 `gh auth login` 직접 진행
+  - gh auth status: 로그인 안 됨 → 사용자가 터미널에서 `gh auth login` 직접 진행 → 로그인 확인
+- 2026-12-14: 5단계 완료
+  - git 사용자: GitHub 아이디 + noreply 이메일 (사용자 결정)
+  - `.gitignore`: 데이터/, 엑셀·CSV, .env·키 파일, __pycache__/, .vscode/(내 PC 경로 포함)
+  - 비밀값 점검: .env·인증 파일 없음, API 키(AIza, sk-)·토큰·비밀번호 없음, 이메일·내 PC 경로 없음
+  - 첫 커밋 488cae8, 공개 저장소 https://github.com/rlawlsrua313-crypto/production-quality-dashboard 생성·push
+  - GitHub에서 파일 8개 확인, 데이터/ 없음
 
 ## 결정된 사항
 - 2026-12-14 **Q1 불량률** = 불량중량 ÷ 생산량 × 100
@@ -58,4 +64,4 @@
 - 없음
 
 ## 다음 할 일
-- GitHub 연결: git/gh 설치 확인 → 사용자 정보·로그인 확인 → .gitignore·비밀값 점검 → 저장소 이름/공개 여부 확인 → 생성·push
+- 6단계 GitHub Pages 공개: 사용자 확인 후 Pages 소스를 main 브랜치 /docs 로 설정
