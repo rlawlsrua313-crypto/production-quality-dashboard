@@ -16,6 +16,7 @@ import html
 import re
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import openpyxl
@@ -25,6 +26,7 @@ DATA = ROOT / "데이터"
 HTML = ROOT / "docs" / "index.html"
 
 
+@lru_cache(maxsize=None)
 def rows_of(path, sheet=None):
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     ws = wb[sheet] if sheet else wb.worksheets[0]
@@ -86,6 +88,7 @@ def recompute(day):
     line_of = {r["로트번호"]: r["라인"] for r in included}
 
     m = defaultdict(lambda: defaultdict(float))
+    used_insp, used_def = [], []   # 누계 그래프 검산용
     for r in included:
         a = m[r["라인"]]
         a["로트수"] += 1
@@ -98,6 +101,7 @@ def recompute(day):
             continue
         a["검사로트수"] += 1
         a["합격로트수"] += q["판정"] == "합격"
+        used_insp.append(q)
         s = spec.get(q["강종"])
         ok = (abs(as_num(q["실측두께(mm)"]) - as_num(q["목표두께(mm)"])) <= s["두께공차(±mm)"] + 1e-9
               and s["인장강도_하한(MPa)"] <= as_num(q["인장강도(MPa)"]) <= s["인장강도_상한(MPa)"])
@@ -108,6 +112,7 @@ def recompute(day):
         if ln and as_num(r["불량중량(톤)"]) is not None:
             m[ln]["불량건수"] += 1
             m[ln]["불량중량"] += as_num(r["불량중량(톤)"])
+            used_def.append(r)
         if d10(r["발생일시"]) == day and r["로트번호"] not in seen:
             expect_issue_lots.add(r["로트번호"])
     for ln, k in m_excl.items():
@@ -146,7 +151,46 @@ def recompute(day):
         reason = r["비가동사유"]
         if down is not None and down >= std[r["라인"]]["비가동사유필수(분)"] and not (reason and str(reason).strip()):
             breaches.add((r["라인"], r["로트번호"], "비가동 사유 빈칸"))
-    return lines, total, breaches, expect_issue_lots
+    detail = {"생산": included, "검사": used_insp, "불량": used_def}
+    return lines, total, breaches, expect_issue_lots, detail
+
+
+def recompute_month(day):
+    """11-01 ~ 기준일 날짜마다 recompute 를 돌려 일별 추이·누계 그래프 값을 만든다."""
+    days = sorted({d10(r["일자"]) for r in rows_of(DATA / "생산실적_2026-11.xlsx") if d10(r["일자"]) <= day})
+    expect = {}
+    def_type = defaultdict(float)
+    shift_all, shift_day = defaultdict(float), defaultdict(float)
+    grade_n, grade_fail = defaultdict(int), defaultdict(int)
+    for dd in days:
+        lines, _, _, _, det = recompute(dd)
+        for ln, a in lines.items():
+            for k in ("생산량", "달성률", "불량률"):
+                if a[k] is not None:
+                    expect[f"추이|{dd}|{ln}|{k}"] = f"{a[k]:.2f}"
+        for r in det["불량"]:
+            def_type[(r["불량유형"], r["조치"])] += as_num(r["불량중량(톤)"])
+        for r in det["생산"]:
+            key = f'{r["교대조"]} · {r["근무"]}'
+            shift_all[key] += as_num(r["생산량(톤)"])
+            if dd == day:
+                shift_day[key] += as_num(r["생산량(톤)"])
+        for q in det["검사"]:
+            grade_n[q["강종"]] += 1
+            grade_fail[q["강종"]] += q["판정"] != "합격"
+    for (t, c), v in def_type.items():
+        if v > 0:
+            expect[f"불량유형|{t}|{c}"] = f"{v:.2f}"
+    for k, v in shift_all.items():
+        prev, today = v - shift_day[k], shift_day[k]
+        if prev > 0:
+            expect[f"교대|{k}|전날까지"] = f"{prev:.2f}"
+        if today > 0:
+            expect[f"교대|{k}|기준일"] = f"{today:.2f}"
+    for g, n in grade_n.items():
+        expect[f"강종|{g}"] = str(n)
+        expect[f"불합격|{g}"] = str(grade_fail[g])
+    return expect
 
 
 # ------------------------------------------------------------ HTML 읽기
@@ -187,7 +231,7 @@ def main():
         raise SystemExit("사용법: python 도구/check_dashboard.py YYYY-MM-DD")
     day = sys.argv[1]
     doc = HTML.read_text(encoding="utf-8")
-    lines, total, breaches, issue_lots = recompute(day)
+    lines, total, breaches, issue_lots, _ = recompute(day)
     cards, table, h_breaches, issues_txt, h_day = parse_html(doc)
 
     fails, n = [], 0
@@ -218,10 +262,22 @@ def main():
     ext = re.findall(r"(?i)https?://|<script|<link|\bsrc\s*=|@import|url\(", doc)
     check("외부 참조", [], ext)
 
+    # 7단계 그래프: data-k / data-v 로 박힌 값과 비교
+    got = {html.unescape(k): v for k, v in re.findall(r'data-k="([^"]*)" data-v="([^"]*)"', doc)}
+    expect = recompute_month(day)
+    graph_n = 0
+    for k in sorted(set(expect) | set(got)):
+        graph_n += 1
+        check(f"그래프 {k}", expect.get(k, "(없음)"), got.get(k, "(없음)"))
+    groups = defaultdict(int)
+    for k in expect:
+        groups[k.split("|")[0]] += 1
+
     print(f"검산 {day}: {n}개 항목 비교")
     print(f"  카드/표: 전체 생산량 {show(total['생산량'], '생산량')}톤, 달성률 {show(total['달성률'], '달성률')}%, "
           f"합격률 {show(total['합격률'], '합격률')}%, 불량률 {show(total['불량률'], '불량률')}%")
     print(f"  관리기준 이탈 {len(breaches)}건, 이상 로트 {len(issue_lots)}개: {', '.join(sorted(issue_lots)) or '없음'}")
+    print(f"  그래프 값 {graph_n}개: " + ", ".join(f"{g} {n}" for g, n in groups.items()))
     if fails:
         print(f"\n불일치 {len(fails)}건:")
         for f in fails:

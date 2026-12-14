@@ -58,6 +58,33 @@ td.bad{background:var(--crit-bg);font-weight:600}
 #issues h2{color:var(--warn-ink)}
 .empty{color:var(--ink2)}
 td.nw{white-space:nowrap}
+:root{--c1:#257de0;--c2:#f47230;--c3:#00b894;--prev:#b6d5f8;--band:#efefef;--pt:#b4b4b4;--odd:#fbb315}
+@media (prefers-color-scheme:dark){:root{--c1:#338ced;--c2:#e76624;--c3:#00a888;--prev:#1b3e6b;--band:#2a2a2a;--pt:#5e5e5e}}
+h3{font-size:14px;margin:14px 0 2px;color:var(--ink2);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw.s1{background:var(--c1)}.sw.s2{background:var(--c2)}.sw.s3{background:var(--c3)}.sw.prev{background:var(--prev)}
+.sw.pt0{background:var(--pt);border-radius:50%}.sw.today{background:var(--c1);border-radius:50%}
+.sw.fail{background:var(--crit);border-radius:50%}.sw.odd{background:var(--odd);border-radius:50%}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln.s1{stroke:var(--c1)}.chart .ln.s2{stroke:var(--c2)}.chart .ln.s3{stroke:var(--c3)}
+.chart .dot{stroke:var(--surface);stroke-width:2}
+.chart .dot.s1,.chart .seg.s1{fill:var(--c1)}.chart .dot.s2,.chart .seg.s2{fill:var(--c2)}
+.chart .dot.s3,.chart .seg.s3{fill:var(--c3)}.chart .seg.prev{fill:var(--prev)}
+.chart circle.hit{fill:transparent}
+.chart circle.hit:hover{fill:var(--ink2);fill-opacity:.25}
+.chart .seg:hover{opacity:.85}
+.chart .base{stroke:var(--axis);stroke-width:1.5}
+.chart .excl{fill:var(--warn-ink);font-size:12px}
+.chart .side{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+.chart .band{fill:var(--band)}
+.chart .pt{fill:var(--pt);fill-opacity:.8}
+.chart .pt.today{fill:var(--c1);fill-opacity:1;stroke:var(--surface);stroke-width:2}
+.chart .pt.fail{fill:var(--crit);fill-opacity:1;stroke:var(--surface);stroke-width:2}
+.chart .pt.odd{fill:var(--odd);fill-opacity:1;stroke:var(--ink);stroke-width:1.5}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
 footer{color:var(--ink2);font-size:12px;margin-top:24px;line-height:1.7}
 @media (max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}}
 </style>
@@ -158,6 +185,900 @@ footer{color:var(--ink2);font-size:12px;margin-top:24px;line-height:1.7}
 <h2>관리기준 이탈 2건</h2>
 <div class="tablewrap"><table><thead><tr><th></th><th>라인</th><th>로트번호</th><th>항목</th><th>기준</th><th>실제</th></tr></thead><tbody><tr><td><span class="badge crit">⚠ 이탈</span></td><td>열연2라인</td><td>-</td><td>달성률</td><td>≥ 97%</td><td>95.80%</td></tr><tr><td><span class="badge crit">⚠ 이탈</span></td><td>열연3라인</td><td>HR2611-0431</td><td>비가동 사유 빈칸</td><td>120분 이상이면 사유 필수</td><td>150분, 사유 없음</td></tr></tbody></table></div>
 </section>
+
+<section class="panel"><h2>11월 일별 추이 (2026-11-01 ~ 2026-11-24)</h2><p class="sub">이상 행을 뺀 값. 세로 실선은 기준일, 점선은 관리기준, ⚠ 는 합계 제외 행이 있는 날. 점에 마우스를 올리면 값이 보입니다.</p><div class="legend"><span><i class="sw s1"></i>열연1라인</span><span><i class="sw s2"></i>열연2라인</span><span><i class="sw s3"></i>열연3라인</span></div><h3>생산량(톤)</h3><svg class="chart" viewBox="0 0 1080 210" role="img" aria-label="일별 생산량">
+<line class="grid" x1="64" y1="180.0" x2="984" y2="180.0"/>
+<text class="tick" x="56" y="184.0" text-anchor="end">0</text>
+<line class="grid" x1="64" y1="141.5" x2="984" y2="141.5"/>
+<text class="tick" x="56" y="145.5" text-anchor="end">50</text>
+<line class="grid" x1="64" y1="103.0" x2="984" y2="103.0"/>
+<text class="tick" x="56" y="107.0" text-anchor="end">100</text>
+<line class="grid" x1="64" y1="64.5" x2="984" y2="64.5"/>
+<text class="tick" x="56" y="68.5" text-anchor="end">150</text>
+<line class="grid" x1="64" y1="26.0" x2="984" y2="26.0"/>
+<text class="tick" x="56" y="30.0" text-anchor="end">200</text>
+<text class="tick" x="64.0" y="200" text-anchor="middle">1</text>
+<text class="tick" x="104.0" y="200" text-anchor="middle">2</text>
+<text class="tick" x="144.0" y="200" text-anchor="middle">3</text>
+<text class="tick" x="184.0" y="200" text-anchor="middle">4</text>
+<text class="tick" x="224.0" y="200" text-anchor="middle">5</text>
+<text class="tick" x="264.0" y="200" text-anchor="middle">6</text>
+<text class="tick" x="304.0" y="200" text-anchor="middle">7</text>
+<text class="tick" x="344.0" y="200" text-anchor="middle">8</text>
+<text class="tick" x="384.0" y="200" text-anchor="middle">9</text>
+<text class="tick" x="424.0" y="200" text-anchor="middle">10</text>
+<text class="tick" x="464.0" y="200" text-anchor="middle">11</text>
+<text class="tick" x="504.0" y="200" text-anchor="middle">12</text>
+<text class="tick" x="544.0" y="200" text-anchor="middle">13</text>
+<text class="tick" x="584.0" y="200" text-anchor="middle">14</text>
+<text class="tick" x="624.0" y="200" text-anchor="middle">15</text>
+<text class="tick" x="664.0" y="200" text-anchor="middle">16</text>
+<text class="tick" x="704.0" y="200" text-anchor="middle">17</text>
+<text class="tick" x="744.0" y="200" text-anchor="middle">18</text>
+<text class="tick" x="784.0" y="200" text-anchor="middle">19</text>
+<text class="tick" x="824.0" y="200" text-anchor="middle">20</text>
+<text class="tick" x="864.0" y="200" text-anchor="middle">21</text>
+<text class="tick" x="904.0" y="200" text-anchor="middle">22</text>
+<text class="tick" x="944.0" y="200" text-anchor="middle">23</text>
+<text class="tick" x="984.0" y="200" text-anchor="middle">24</text>
+<text class="excl" x="984.0" y="16" text-anchor="middle">⚠<title>2026-11-24 합계 제외 3행 (데이터 확인 필요)</title></text>
+<line class="base" x1="984.0" y1="22" x2="984.0" y2="180"/>
+<path class="ln s1" d="M64.0,58.2 L104.0,59.7 L144.0,85.8 L184.0,51.3 L224.0,70.7 L264.0,68.1 L304.0,71.7 L344.0,66.0 L384.0,59.9 L424.0,78.8 L464.0,56.6 L504.0,55.9 L544.0,72.8 L584.0,75.3 L624.0,56.2 L664.0,77.0 L704.0,56.1 L744.0,65.3 L784.0,64.7 L824.0,65.2 L864.0,64.0 L904.0,63.9 L944.0,61.0 L984.0,104.4"/>
+<circle class="dot s1" cx="984.0" cy="104.4" r="4"/>
+<path class="ln s2" d="M64.0,57.6 L104.0,56.4 L144.0,59.2 L184.0,74.3 L224.0,73.3 L264.0,58.9 L304.0,62.4 L344.0,77.6 L384.0,63.5 L424.0,60.8 L464.0,73.2 L504.0,81.9 L544.0,72.9 L584.0,53.7 L624.0,81.3 L664.0,62.0 L704.0,72.8 L744.0,56.2 L784.0,73.2 L824.0,62.9 L864.0,60.6 L904.0,64.2 L944.0,76.3 L984.0,70.7"/>
+<circle class="dot s2" cx="984.0" cy="70.7" r="4"/>
+<path class="ln s3" d="M64.0,64.7 L104.0,78.6 L144.0,50.4 L184.0,72.2 L224.0,66.5 L264.0,76.5 L304.0,69.0 L344.0,71.5 L384.0,62.0 L424.0,69.3 L464.0,84.4 L504.0,57.4 L544.0,72.4 L584.0,55.2 L624.0,61.9 L664.0,82.1 L704.0,61.1 L744.0,78.6 L784.0,62.3 L824.0,55.6 L864.0,61.4 L904.0,62.1 L944.0,64.2 L984.0,76.6"/>
+<circle class="dot s3" cx="984.0" cy="76.6" r="4"/>
+<circle class="hit" cx="64.0" cy="58.2" r="7" data-k="추이|2026-11-01|열연1라인|생산량" data-v="158.14"><title>2026-11-01 열연1라인 생산량 158.14톤</title></circle>
+<circle class="hit" cx="104.0" cy="59.7" r="7" data-k="추이|2026-11-02|열연1라인|생산량" data-v="156.29"><title>2026-11-02 열연1라인 생산량 156.29톤</title></circle>
+<circle class="hit" cx="144.0" cy="85.8" r="7" data-k="추이|2026-11-03|열연1라인|생산량" data-v="122.28"><title>2026-11-03 열연1라인 생산량 122.28톤</title></circle>
+<circle class="hit" cx="184.0" cy="51.3" r="7" data-k="추이|2026-11-04|열연1라인|생산량" data-v="167.10"><title>2026-11-04 열연1라인 생산량 167.10톤</title></circle>
+<circle class="hit" cx="224.0" cy="70.7" r="7" data-k="추이|2026-11-05|열연1라인|생산량" data-v="141.95"><title>2026-11-05 열연1라인 생산량 141.95톤</title></circle>
+<circle class="hit" cx="264.0" cy="68.1" r="7" data-k="추이|2026-11-06|열연1라인|생산량" data-v="145.37"><title>2026-11-06 열연1라인 생산량 145.37톤</title></circle>
+<circle class="hit" cx="304.0" cy="71.7" r="7" data-k="추이|2026-11-07|열연1라인|생산량" data-v="140.59"><title>2026-11-07 열연1라인 생산량 140.59톤</title></circle>
+<circle class="hit" cx="344.0" cy="66.0" r="7" data-k="추이|2026-11-08|열연1라인|생산량" data-v="148.07"><title>2026-11-08 열연1라인 생산량 148.07톤</title></circle>
+<circle class="hit" cx="384.0" cy="59.9" r="7" data-k="추이|2026-11-09|열연1라인|생산량" data-v="155.92"><title>2026-11-09 열연1라인 생산량 155.92톤</title></circle>
+<circle class="hit" cx="424.0" cy="78.8" r="7" data-k="추이|2026-11-10|열연1라인|생산량" data-v="131.42"><title>2026-11-10 열연1라인 생산량 131.42톤</title></circle>
+<circle class="hit" cx="464.0" cy="56.6" r="7" data-k="추이|2026-11-11|열연1라인|생산량" data-v="160.20"><title>2026-11-11 열연1라인 생산량 160.20톤</title></circle>
+<circle class="hit" cx="504.0" cy="55.9" r="7" data-k="추이|2026-11-12|열연1라인|생산량" data-v="161.11"><title>2026-11-12 열연1라인 생산량 161.11톤</title></circle>
+<circle class="hit" cx="544.0" cy="72.8" r="7" data-k="추이|2026-11-13|열연1라인|생산량" data-v="139.22"><title>2026-11-13 열연1라인 생산량 139.22톤</title></circle>
+<circle class="hit" cx="584.0" cy="75.3" r="7" data-k="추이|2026-11-14|열연1라인|생산량" data-v="136.03"><title>2026-11-14 열연1라인 생산량 136.03톤</title></circle>
+<circle class="hit" cx="624.0" cy="56.2" r="7" data-k="추이|2026-11-15|열연1라인|생산량" data-v="160.82"><title>2026-11-15 열연1라인 생산량 160.82톤</title></circle>
+<circle class="hit" cx="664.0" cy="77.0" r="7" data-k="추이|2026-11-16|열연1라인|생산량" data-v="133.75"><title>2026-11-16 열연1라인 생산량 133.75톤</title></circle>
+<circle class="hit" cx="704.0" cy="56.1" r="7" data-k="추이|2026-11-17|열연1라인|생산량" data-v="160.92"><title>2026-11-17 열연1라인 생산량 160.92톤</title></circle>
+<circle class="hit" cx="744.0" cy="65.3" r="7" data-k="추이|2026-11-18|열연1라인|생산량" data-v="148.99"><title>2026-11-18 열연1라인 생산량 148.99톤</title></circle>
+<circle class="hit" cx="784.0" cy="64.7" r="7" data-k="추이|2026-11-19|열연1라인|생산량" data-v="149.70"><title>2026-11-19 열연1라인 생산량 149.70톤</title></circle>
+<circle class="hit" cx="824.0" cy="65.2" r="7" data-k="추이|2026-11-20|열연1라인|생산량" data-v="149.08"><title>2026-11-20 열연1라인 생산량 149.08톤</title></circle>
+<circle class="hit" cx="864.0" cy="64.0" r="7" data-k="추이|2026-11-21|열연1라인|생산량" data-v="150.67"><title>2026-11-21 열연1라인 생산량 150.67톤</title></circle>
+<circle class="hit" cx="904.0" cy="63.9" r="7" data-k="추이|2026-11-22|열연1라인|생산량" data-v="150.80"><title>2026-11-22 열연1라인 생산량 150.80톤</title></circle>
+<circle class="hit" cx="944.0" cy="61.0" r="7" data-k="추이|2026-11-23|열연1라인|생산량" data-v="154.57"><title>2026-11-23 열연1라인 생산량 154.57톤</title></circle>
+<circle class="hit" cx="984.0" cy="104.4" r="7" data-k="추이|2026-11-24|열연1라인|생산량" data-v="98.21"><title>2026-11-24 열연1라인 생산량 98.21톤</title></circle>
+<circle class="hit" cx="64.0" cy="57.6" r="7" data-k="추이|2026-11-01|열연2라인|생산량" data-v="159.01"><title>2026-11-01 열연2라인 생산량 159.01톤</title></circle>
+<circle class="hit" cx="104.0" cy="56.4" r="7" data-k="추이|2026-11-02|열연2라인|생산량" data-v="160.58"><title>2026-11-02 열연2라인 생산량 160.58톤</title></circle>
+<circle class="hit" cx="144.0" cy="59.2" r="7" data-k="추이|2026-11-03|열연2라인|생산량" data-v="156.82"><title>2026-11-03 열연2라인 생산량 156.82톤</title></circle>
+<circle class="hit" cx="184.0" cy="74.3" r="7" data-k="추이|2026-11-04|열연2라인|생산량" data-v="137.21"><title>2026-11-04 열연2라인 생산량 137.21톤</title></circle>
+<circle class="hit" cx="224.0" cy="73.3" r="7" data-k="추이|2026-11-05|열연2라인|생산량" data-v="138.62"><title>2026-11-05 열연2라인 생산량 138.62톤</title></circle>
+<circle class="hit" cx="264.0" cy="58.9" r="7" data-k="추이|2026-11-06|열연2라인|생산량" data-v="157.22"><title>2026-11-06 열연2라인 생산량 157.22톤</title></circle>
+<circle class="hit" cx="304.0" cy="62.4" r="7" data-k="추이|2026-11-07|열연2라인|생산량" data-v="152.75"><title>2026-11-07 열연2라인 생산량 152.75톤</title></circle>
+<circle class="hit" cx="344.0" cy="77.6" r="7" data-k="추이|2026-11-08|열연2라인|생산량" data-v="133.05"><title>2026-11-08 열연2라인 생산량 133.05톤</title></circle>
+<circle class="hit" cx="384.0" cy="63.5" r="7" data-k="추이|2026-11-09|열연2라인|생산량" data-v="151.36"><title>2026-11-09 열연2라인 생산량 151.36톤</title></circle>
+<circle class="hit" cx="424.0" cy="60.8" r="7" data-k="추이|2026-11-10|열연2라인|생산량" data-v="154.86"><title>2026-11-10 열연2라인 생산량 154.86톤</title></circle>
+<circle class="hit" cx="464.0" cy="73.2" r="7" data-k="추이|2026-11-11|열연2라인|생산량" data-v="138.72"><title>2026-11-11 열연2라인 생산량 138.72톤</title></circle>
+<circle class="hit" cx="504.0" cy="81.9" r="7" data-k="추이|2026-11-12|열연2라인|생산량" data-v="127.41"><title>2026-11-12 열연2라인 생산량 127.41톤</title></circle>
+<circle class="hit" cx="544.0" cy="72.9" r="7" data-k="추이|2026-11-13|열연2라인|생산량" data-v="139.05"><title>2026-11-13 열연2라인 생산량 139.05톤</title></circle>
+<circle class="hit" cx="584.0" cy="53.7" r="7" data-k="추이|2026-11-14|열연2라인|생산량" data-v="164.04"><title>2026-11-14 열연2라인 생산량 164.04톤</title></circle>
+<circle class="hit" cx="624.0" cy="81.3" r="7" data-k="추이|2026-11-15|열연2라인|생산량" data-v="128.16"><title>2026-11-15 열연2라인 생산량 128.16톤</title></circle>
+<circle class="hit" cx="664.0" cy="62.0" r="7" data-k="추이|2026-11-16|열연2라인|생산량" data-v="153.30"><title>2026-11-16 열연2라인 생산량 153.30톤</title></circle>
+<circle class="hit" cx="704.0" cy="72.8" r="7" data-k="추이|2026-11-17|열연2라인|생산량" data-v="139.28"><title>2026-11-17 열연2라인 생산량 139.28톤</title></circle>
+<circle class="hit" cx="744.0" cy="56.2" r="7" data-k="추이|2026-11-18|열연2라인|생산량" data-v="160.79"><title>2026-11-18 열연2라인 생산량 160.79톤</title></circle>
+<circle class="hit" cx="784.0" cy="73.2" r="7" data-k="추이|2026-11-19|열연2라인|생산량" data-v="138.71"><title>2026-11-19 열연2라인 생산량 138.71톤</title></circle>
+<circle class="hit" cx="824.0" cy="62.9" r="7" data-k="추이|2026-11-20|열연2라인|생산량" data-v="152.07"><title>2026-11-20 열연2라인 생산량 152.07톤</title></circle>
+<circle class="hit" cx="864.0" cy="60.6" r="7" data-k="추이|2026-11-21|열연2라인|생산량" data-v="155.00"><title>2026-11-21 열연2라인 생산량 155.00톤</title></circle>
+<circle class="hit" cx="904.0" cy="64.2" r="7" data-k="추이|2026-11-22|열연2라인|생산량" data-v="150.34"><title>2026-11-22 열연2라인 생산량 150.34톤</title></circle>
+<circle class="hit" cx="944.0" cy="76.3" r="7" data-k="추이|2026-11-23|열연2라인|생산량" data-v="134.71"><title>2026-11-23 열연2라인 생산량 134.71톤</title></circle>
+<circle class="hit" cx="984.0" cy="70.7" r="7" data-k="추이|2026-11-24|열연2라인|생산량" data-v="141.98"><title>2026-11-24 열연2라인 생산량 141.98톤</title></circle>
+<circle class="hit" cx="64.0" cy="64.7" r="7" data-k="추이|2026-11-01|열연3라인|생산량" data-v="149.79"><title>2026-11-01 열연3라인 생산량 149.79톤</title></circle>
+<circle class="hit" cx="104.0" cy="78.6" r="7" data-k="추이|2026-11-02|열연3라인|생산량" data-v="131.67"><title>2026-11-02 열연3라인 생산량 131.67톤</title></circle>
+<circle class="hit" cx="144.0" cy="50.4" r="7" data-k="추이|2026-11-03|열연3라인|생산량" data-v="168.29"><title>2026-11-03 열연3라인 생산량 168.29톤</title></circle>
+<circle class="hit" cx="184.0" cy="72.2" r="7" data-k="추이|2026-11-04|열연3라인|생산량" data-v="139.97"><title>2026-11-04 열연3라인 생산량 139.97톤</title></circle>
+<circle class="hit" cx="224.0" cy="66.5" r="7" data-k="추이|2026-11-05|열연3라인|생산량" data-v="147.45"><title>2026-11-05 열연3라인 생산량 147.45톤</title></circle>
+<circle class="hit" cx="264.0" cy="76.5" r="7" data-k="추이|2026-11-06|열연3라인|생산량" data-v="134.44"><title>2026-11-06 열연3라인 생산량 134.44톤</title></circle>
+<circle class="hit" cx="304.0" cy="69.0" r="7" data-k="추이|2026-11-07|열연3라인|생산량" data-v="144.20"><title>2026-11-07 열연3라인 생산량 144.20톤</title></circle>
+<circle class="hit" cx="344.0" cy="71.5" r="7" data-k="추이|2026-11-08|열연3라인|생산량" data-v="140.97"><title>2026-11-08 열연3라인 생산량 140.97톤</title></circle>
+<circle class="hit" cx="384.0" cy="62.0" r="7" data-k="추이|2026-11-09|열연3라인|생산량" data-v="153.31"><title>2026-11-09 열연3라인 생산량 153.31톤</title></circle>
+<circle class="hit" cx="424.0" cy="69.3" r="7" data-k="추이|2026-11-10|열연3라인|생산량" data-v="143.77"><title>2026-11-10 열연3라인 생산량 143.77톤</title></circle>
+<circle class="hit" cx="464.0" cy="84.4" r="7" data-k="추이|2026-11-11|열연3라인|생산량" data-v="124.18"><title>2026-11-11 열연3라인 생산량 124.18톤</title></circle>
+<circle class="hit" cx="504.0" cy="57.4" r="7" data-k="추이|2026-11-12|열연3라인|생산량" data-v="159.19"><title>2026-11-12 열연3라인 생산량 159.19톤</title></circle>
+<circle class="hit" cx="544.0" cy="72.4" r="7" data-k="추이|2026-11-13|열연3라인|생산량" data-v="139.77"><title>2026-11-13 열연3라인 생산량 139.77톤</title></circle>
+<circle class="hit" cx="584.0" cy="55.2" r="7" data-k="추이|2026-11-14|열연3라인|생산량" data-v="162.09"><title>2026-11-14 열연3라인 생산량 162.09톤</title></circle>
+<circle class="hit" cx="624.0" cy="61.9" r="7" data-k="추이|2026-11-15|열연3라인|생산량" data-v="153.38"><title>2026-11-15 열연3라인 생산량 153.38톤</title></circle>
+<circle class="hit" cx="664.0" cy="82.1" r="7" data-k="추이|2026-11-16|열연3라인|생산량" data-v="127.19"><title>2026-11-16 열연3라인 생산량 127.19톤</title></circle>
+<circle class="hit" cx="704.0" cy="61.1" r="7" data-k="추이|2026-11-17|열연3라인|생산량" data-v="154.43"><title>2026-11-17 열연3라인 생산량 154.43톤</title></circle>
+<circle class="hit" cx="744.0" cy="78.6" r="7" data-k="추이|2026-11-18|열연3라인|생산량" data-v="131.68"><title>2026-11-18 열연3라인 생산량 131.68톤</title></circle>
+<circle class="hit" cx="784.0" cy="62.3" r="7" data-k="추이|2026-11-19|열연3라인|생산량" data-v="152.91"><title>2026-11-19 열연3라인 생산량 152.91톤</title></circle>
+<circle class="hit" cx="824.0" cy="55.6" r="7" data-k="추이|2026-11-20|열연3라인|생산량" data-v="161.53"><title>2026-11-20 열연3라인 생산량 161.53톤</title></circle>
+<circle class="hit" cx="864.0" cy="61.4" r="7" data-k="추이|2026-11-21|열연3라인|생산량" data-v="154.08"><title>2026-11-21 열연3라인 생산량 154.08톤</title></circle>
+<circle class="hit" cx="904.0" cy="62.1" r="7" data-k="추이|2026-11-22|열연3라인|생산량" data-v="153.07"><title>2026-11-22 열연3라인 생산량 153.07톤</title></circle>
+<circle class="hit" cx="944.0" cy="64.2" r="7" data-k="추이|2026-11-23|열연3라인|생산량" data-v="150.37"><title>2026-11-23 열연3라인 생산량 150.37톤</title></circle>
+<circle class="hit" cx="984.0" cy="76.6" r="7" data-k="추이|2026-11-24|열연3라인|생산량" data-v="134.29"><title>2026-11-24 열연3라인 생산량 134.29톤</title></circle>
+</svg><h3>달성률(%)</h3><svg class="chart" viewBox="0 0 1080 210" role="img" aria-label="일별 달성률">
+<line class="grid" x1="64" y1="180.0" x2="984" y2="180.0"/>
+<text class="tick" x="56" y="184.0" text-anchor="end">92</text>
+<line class="grid" x1="64" y1="141.5" x2="984" y2="141.5"/>
+<text class="tick" x="56" y="145.5" text-anchor="end">94</text>
+<line class="grid" x1="64" y1="103.0" x2="984" y2="103.0"/>
+<text class="tick" x="56" y="107.0" text-anchor="end">96</text>
+<line class="grid" x1="64" y1="64.5" x2="984" y2="64.5"/>
+<text class="tick" x="56" y="68.5" text-anchor="end">98</text>
+<line class="grid" x1="64" y1="26.0" x2="984" y2="26.0"/>
+<text class="tick" x="56" y="30.0" text-anchor="end">100</text>
+<text class="tick" x="64.0" y="200" text-anchor="middle">1</text>
+<text class="tick" x="104.0" y="200" text-anchor="middle">2</text>
+<text class="tick" x="144.0" y="200" text-anchor="middle">3</text>
+<text class="tick" x="184.0" y="200" text-anchor="middle">4</text>
+<text class="tick" x="224.0" y="200" text-anchor="middle">5</text>
+<text class="tick" x="264.0" y="200" text-anchor="middle">6</text>
+<text class="tick" x="304.0" y="200" text-anchor="middle">7</text>
+<text class="tick" x="344.0" y="200" text-anchor="middle">8</text>
+<text class="tick" x="384.0" y="200" text-anchor="middle">9</text>
+<text class="tick" x="424.0" y="200" text-anchor="middle">10</text>
+<text class="tick" x="464.0" y="200" text-anchor="middle">11</text>
+<text class="tick" x="504.0" y="200" text-anchor="middle">12</text>
+<text class="tick" x="544.0" y="200" text-anchor="middle">13</text>
+<text class="tick" x="584.0" y="200" text-anchor="middle">14</text>
+<text class="tick" x="624.0" y="200" text-anchor="middle">15</text>
+<text class="tick" x="664.0" y="200" text-anchor="middle">16</text>
+<text class="tick" x="704.0" y="200" text-anchor="middle">17</text>
+<text class="tick" x="744.0" y="200" text-anchor="middle">18</text>
+<text class="tick" x="784.0" y="200" text-anchor="middle">19</text>
+<text class="tick" x="824.0" y="200" text-anchor="middle">20</text>
+<text class="tick" x="864.0" y="200" text-anchor="middle">21</text>
+<text class="tick" x="904.0" y="200" text-anchor="middle">22</text>
+<text class="tick" x="944.0" y="200" text-anchor="middle">23</text>
+<text class="tick" x="984.0" y="200" text-anchor="middle">24</text>
+<text class="excl" x="984.0" y="16" text-anchor="middle">⚠<title>2026-11-24 합계 제외 3행 (데이터 확인 필요)</title></text>
+<line class="base" x1="984.0" y1="22" x2="984.0" y2="180"/>
+<line class="ref" x1="64" y1="83.8" x2="984" y2="83.8"/>
+<text class="reflabel" x="992" y="87.8">목표 97%</text>
+<path class="ln s1" d="M64.0,69.5 L104.0,83.5 L144.0,87.3 L184.0,62.2 L224.0,66.5 L264.0,87.9 L304.0,82.0 L344.0,69.6 L384.0,59.7 L424.0,79.8 L464.0,78.6 L504.0,79.3 L544.0,98.9 L584.0,75.2 L624.0,65.6 L664.0,71.7 L704.0,69.0 L744.0,91.0 L784.0,93.0 L824.0,95.9 L864.0,87.0 L904.0,92.5 L944.0,74.9 L984.0,69.9"/>
+<circle class="dot s1" cx="984.0" cy="69.9" r="4"/>
+<path class="ln s2" d="M64.0,78.9 L104.0,75.3 L144.0,76.0 L184.0,61.7 L224.0,74.5 L264.0,57.1 L304.0,110.9 L344.0,65.0 L384.0,62.7 L424.0,85.5 L464.0,69.1 L504.0,75.9 L544.0,70.0 L584.0,73.6 L624.0,57.6 L664.0,76.1 L704.0,70.8 L744.0,78.5 L784.0,87.7 L824.0,72.1 L864.0,51.7 L904.0,146.7 L944.0,137.6 L984.0,106.8"/>
+<circle class="dot s2" cx="984.0" cy="106.8" r="4"/>
+<path class="ln s3" d="M64.0,72.5 L104.0,79.0 L144.0,89.2 L184.0,76.0 L224.0,71.3 L264.0,68.8 L304.0,56.2 L344.0,65.2 L384.0,84.3 L424.0,67.0 L464.0,95.0 L504.0,96.0 L544.0,50.9 L584.0,81.5 L624.0,76.4 L664.0,80.6 L704.0,87.2 L744.0,65.0 L784.0,64.1 L824.0,74.4 L864.0,74.9 L904.0,71.8 L944.0,65.3 L984.0,80.5"/>
+<circle class="dot s3" cx="984.0" cy="80.5" r="4"/>
+<circle class="hit" cx="64.0" cy="69.5" r="7" data-k="추이|2026-11-01|열연1라인|달성률" data-v="97.74"><title>2026-11-01 열연1라인 달성률 97.74%</title></circle>
+<circle class="hit" cx="104.0" cy="83.5" r="7" data-k="추이|2026-11-02|열연1라인|달성률" data-v="97.01"><title>2026-11-02 열연1라인 달성률 97.01%</title></circle>
+<circle class="hit" cx="144.0" cy="87.3" r="7" data-k="추이|2026-11-03|열연1라인|달성률" data-v="96.82"><title>2026-11-03 열연1라인 달성률 96.82%</title></circle>
+<circle class="hit" cx="184.0" cy="62.2" r="7" data-k="추이|2026-11-04|열연1라인|달성률" data-v="98.12"><title>2026-11-04 열연1라인 달성률 98.12%</title></circle>
+<circle class="hit" cx="224.0" cy="66.5" r="7" data-k="추이|2026-11-05|열연1라인|달성률" data-v="97.90"><title>2026-11-05 열연1라인 달성률 97.90%</title></circle>
+<circle class="hit" cx="264.0" cy="87.9" r="7" data-k="추이|2026-11-06|열연1라인|달성률" data-v="96.78"><title>2026-11-06 열연1라인 달성률 96.78%</title></circle>
+<circle class="hit" cx="304.0" cy="82.0" r="7" data-k="추이|2026-11-07|열연1라인|달성률" data-v="97.09"><title>2026-11-07 열연1라인 달성률 97.09%</title></circle>
+<circle class="hit" cx="344.0" cy="69.6" r="7" data-k="추이|2026-11-08|열연1라인|달성률" data-v="97.74"><title>2026-11-08 열연1라인 달성률 97.74%</title></circle>
+<circle class="hit" cx="384.0" cy="59.7" r="7" data-k="추이|2026-11-09|열연1라인|달성률" data-v="98.25"><title>2026-11-09 열연1라인 달성률 98.25%</title></circle>
+<circle class="hit" cx="424.0" cy="79.8" r="7" data-k="추이|2026-11-10|열연1라인|달성률" data-v="97.20"><title>2026-11-10 열연1라인 달성률 97.20%</title></circle>
+<circle class="hit" cx="464.0" cy="78.6" r="7" data-k="추이|2026-11-11|열연1라인|달성률" data-v="97.27"><title>2026-11-11 열연1라인 달성률 97.27%</title></circle>
+<circle class="hit" cx="504.0" cy="79.3" r="7" data-k="추이|2026-11-12|열연1라인|달성률" data-v="97.23"><title>2026-11-12 열연1라인 달성률 97.23%</title></circle>
+<circle class="hit" cx="544.0" cy="98.9" r="7" data-k="추이|2026-11-13|열연1라인|달성률" data-v="96.21"><title>2026-11-13 열연1라인 달성률 96.21%</title></circle>
+<circle class="hit" cx="584.0" cy="75.2" r="7" data-k="추이|2026-11-14|열연1라인|달성률" data-v="97.44"><title>2026-11-14 열연1라인 달성률 97.44%</title></circle>
+<circle class="hit" cx="624.0" cy="65.6" r="7" data-k="추이|2026-11-15|열연1라인|달성률" data-v="97.94"><title>2026-11-15 열연1라인 달성률 97.94%</title></circle>
+<circle class="hit" cx="664.0" cy="71.7" r="7" data-k="추이|2026-11-16|열연1라인|달성률" data-v="97.63"><title>2026-11-16 열연1라인 달성률 97.63%</title></circle>
+<circle class="hit" cx="704.0" cy="69.0" r="7" data-k="추이|2026-11-17|열연1라인|달성률" data-v="97.76"><title>2026-11-17 열연1라인 달성률 97.76%</title></circle>
+<circle class="hit" cx="744.0" cy="91.0" r="7" data-k="추이|2026-11-18|열연1라인|달성률" data-v="96.62"><title>2026-11-18 열연1라인 달성률 96.62%</title></circle>
+<circle class="hit" cx="784.0" cy="93.0" r="7" data-k="추이|2026-11-19|열연1라인|달성률" data-v="96.52"><title>2026-11-19 열연1라인 달성률 96.52%</title></circle>
+<circle class="hit" cx="824.0" cy="95.9" r="7" data-k="추이|2026-11-20|열연1라인|달성률" data-v="96.37"><title>2026-11-20 열연1라인 달성률 96.37%</title></circle>
+<circle class="hit" cx="864.0" cy="87.0" r="7" data-k="추이|2026-11-21|열연1라인|달성률" data-v="96.83"><title>2026-11-21 열연1라인 달성률 96.83%</title></circle>
+<circle class="hit" cx="904.0" cy="92.5" r="7" data-k="추이|2026-11-22|열연1라인|달성률" data-v="96.54"><title>2026-11-22 열연1라인 달성률 96.54%</title></circle>
+<circle class="hit" cx="944.0" cy="74.9" r="7" data-k="추이|2026-11-23|열연1라인|달성률" data-v="97.46"><title>2026-11-23 열연1라인 달성률 97.46%</title></circle>
+<circle class="hit" cx="984.0" cy="69.9" r="7" data-k="추이|2026-11-24|열연1라인|달성률" data-v="97.72"><title>2026-11-24 열연1라인 달성률 97.72%</title></circle>
+<circle class="hit" cx="64.0" cy="78.9" r="7" data-k="추이|2026-11-01|열연2라인|달성률" data-v="97.25"><title>2026-11-01 열연2라인 달성률 97.25%</title></circle>
+<circle class="hit" cx="104.0" cy="75.3" r="7" data-k="추이|2026-11-02|열연2라인|달성률" data-v="97.44"><title>2026-11-02 열연2라인 달성률 97.44%</title></circle>
+<circle class="hit" cx="144.0" cy="76.0" r="7" data-k="추이|2026-11-03|열연2라인|달성률" data-v="97.40"><title>2026-11-03 열연2라인 달성률 97.40%</title></circle>
+<circle class="hit" cx="184.0" cy="61.7" r="7" data-k="추이|2026-11-04|열연2라인|달성률" data-v="98.15"><title>2026-11-04 열연2라인 달성률 98.15%</title></circle>
+<circle class="hit" cx="224.0" cy="74.5" r="7" data-k="추이|2026-11-05|열연2라인|달성률" data-v="97.48"><title>2026-11-05 열연2라인 달성률 97.48%</title></circle>
+<circle class="hit" cx="264.0" cy="57.1" r="7" data-k="추이|2026-11-06|열연2라인|달성률" data-v="98.39"><title>2026-11-06 열연2라인 달성률 98.39%</title></circle>
+<circle class="hit" cx="304.0" cy="110.9" r="7" data-k="추이|2026-11-07|열연2라인|달성률" data-v="95.59"><title>2026-11-07 열연2라인 달성률 95.59%</title></circle>
+<circle class="hit" cx="344.0" cy="65.0" r="7" data-k="추이|2026-11-08|열연2라인|달성률" data-v="97.97"><title>2026-11-08 열연2라인 달성률 97.97%</title></circle>
+<circle class="hit" cx="384.0" cy="62.7" r="7" data-k="추이|2026-11-09|열연2라인|달성률" data-v="98.09"><title>2026-11-09 열연2라인 달성률 98.09%</title></circle>
+<circle class="hit" cx="424.0" cy="85.5" r="7" data-k="추이|2026-11-10|열연2라인|달성률" data-v="96.91"><title>2026-11-10 열연2라인 달성률 96.91%</title></circle>
+<circle class="hit" cx="464.0" cy="69.1" r="7" data-k="추이|2026-11-11|열연2라인|달성률" data-v="97.76"><title>2026-11-11 열연2라인 달성률 97.76%</title></circle>
+<circle class="hit" cx="504.0" cy="75.9" r="7" data-k="추이|2026-11-12|열연2라인|달성률" data-v="97.41"><title>2026-11-12 열연2라인 달성률 97.41%</title></circle>
+<circle class="hit" cx="544.0" cy="70.0" r="7" data-k="추이|2026-11-13|열연2라인|달성률" data-v="97.72"><title>2026-11-13 열연2라인 달성률 97.72%</title></circle>
+<circle class="hit" cx="584.0" cy="73.6" r="7" data-k="추이|2026-11-14|열연2라인|달성률" data-v="97.53"><title>2026-11-14 열연2라인 달성률 97.53%</title></circle>
+<circle class="hit" cx="624.0" cy="57.6" r="7" data-k="추이|2026-11-15|열연2라인|달성률" data-v="98.36"><title>2026-11-15 열연2라인 달성률 98.36%</title></circle>
+<circle class="hit" cx="664.0" cy="76.1" r="7" data-k="추이|2026-11-16|열연2라인|달성률" data-v="97.40"><title>2026-11-16 열연2라인 달성률 97.40%</title></circle>
+<circle class="hit" cx="704.0" cy="70.8" r="7" data-k="추이|2026-11-17|열연2라인|달성률" data-v="97.67"><title>2026-11-17 열연2라인 달성률 97.67%</title></circle>
+<circle class="hit" cx="744.0" cy="78.5" r="7" data-k="추이|2026-11-18|열연2라인|달성률" data-v="97.27"><title>2026-11-18 열연2라인 달성률 97.27%</title></circle>
+<circle class="hit" cx="784.0" cy="87.7" r="7" data-k="추이|2026-11-19|열연2라인|달성률" data-v="96.80"><title>2026-11-19 열연2라인 달성률 96.80%</title></circle>
+<circle class="hit" cx="824.0" cy="72.1" r="7" data-k="추이|2026-11-20|열연2라인|달성률" data-v="97.61"><title>2026-11-20 열연2라인 달성률 97.61%</title></circle>
+<circle class="hit" cx="864.0" cy="51.7" r="7" data-k="추이|2026-11-21|열연2라인|달성률" data-v="98.66"><title>2026-11-21 열연2라인 달성률 98.66%</title></circle>
+<circle class="hit" cx="904.0" cy="146.7" r="7" data-k="추이|2026-11-22|열연2라인|달성률" data-v="93.73"><title>2026-11-22 열연2라인 달성률 93.73%</title></circle>
+<circle class="hit" cx="944.0" cy="137.6" r="7" data-k="추이|2026-11-23|열연2라인|달성률" data-v="94.20"><title>2026-11-23 열연2라인 달성률 94.20%</title></circle>
+<circle class="hit" cx="984.0" cy="106.8" r="7" data-k="추이|2026-11-24|열연2라인|달성률" data-v="95.80"><title>2026-11-24 열연2라인 달성률 95.80%</title></circle>
+<circle class="hit" cx="64.0" cy="72.5" r="7" data-k="추이|2026-11-01|열연3라인|달성률" data-v="97.58"><title>2026-11-01 열연3라인 달성률 97.58%</title></circle>
+<circle class="hit" cx="104.0" cy="79.0" r="7" data-k="추이|2026-11-02|열연3라인|달성률" data-v="97.25"><title>2026-11-02 열연3라인 달성률 97.25%</title></circle>
+<circle class="hit" cx="144.0" cy="89.2" r="7" data-k="추이|2026-11-03|열연3라인|달성률" data-v="96.72"><title>2026-11-03 열연3라인 달성률 96.72%</title></circle>
+<circle class="hit" cx="184.0" cy="76.0" r="7" data-k="추이|2026-11-04|열연3라인|달성률" data-v="97.40"><title>2026-11-04 열연3라인 달성률 97.40%</title></circle>
+<circle class="hit" cx="224.0" cy="71.3" r="7" data-k="추이|2026-11-05|열연3라인|달성률" data-v="97.65"><title>2026-11-05 열연3라인 달성률 97.65%</title></circle>
+<circle class="hit" cx="264.0" cy="68.8" r="7" data-k="추이|2026-11-06|열연3라인|달성률" data-v="97.77"><title>2026-11-06 열연3라인 달성률 97.77%</title></circle>
+<circle class="hit" cx="304.0" cy="56.2" r="7" data-k="추이|2026-11-07|열연3라인|달성률" data-v="98.43"><title>2026-11-07 열연3라인 달성률 98.43%</title></circle>
+<circle class="hit" cx="344.0" cy="65.2" r="7" data-k="추이|2026-11-08|열연3라인|달성률" data-v="97.96"><title>2026-11-08 열연3라인 달성률 97.96%</title></circle>
+<circle class="hit" cx="384.0" cy="84.3" r="7" data-k="추이|2026-11-09|열연3라인|달성률" data-v="96.97"><title>2026-11-09 열연3라인 달성률 96.97%</title></circle>
+<circle class="hit" cx="424.0" cy="67.0" r="7" data-k="추이|2026-11-10|열연3라인|달성률" data-v="97.87"><title>2026-11-10 열연3라인 달성률 97.87%</title></circle>
+<circle class="hit" cx="464.0" cy="95.0" r="7" data-k="추이|2026-11-11|열연3라인|달성률" data-v="96.41"><title>2026-11-11 열연3라인 달성률 96.41%</title></circle>
+<circle class="hit" cx="504.0" cy="96.0" r="7" data-k="추이|2026-11-12|열연3라인|달성률" data-v="96.36"><title>2026-11-12 열연3라인 달성률 96.36%</title></circle>
+<circle class="hit" cx="544.0" cy="50.9" r="7" data-k="추이|2026-11-13|열연3라인|달성률" data-v="98.71"><title>2026-11-13 열연3라인 달성률 98.71%</title></circle>
+<circle class="hit" cx="584.0" cy="81.5" r="7" data-k="추이|2026-11-14|열연3라인|달성률" data-v="97.12"><title>2026-11-14 열연3라인 달성률 97.12%</title></circle>
+<circle class="hit" cx="624.0" cy="76.4" r="7" data-k="추이|2026-11-15|열연3라인|달성률" data-v="97.38"><title>2026-11-15 열연3라인 달성률 97.38%</title></circle>
+<circle class="hit" cx="664.0" cy="80.6" r="7" data-k="추이|2026-11-16|열연3라인|달성률" data-v="97.17"><title>2026-11-16 열연3라인 달성률 97.17%</title></circle>
+<circle class="hit" cx="704.0" cy="87.2" r="7" data-k="추이|2026-11-17|열연3라인|달성률" data-v="96.82"><title>2026-11-17 열연3라인 달성률 96.82%</title></circle>
+<circle class="hit" cx="744.0" cy="65.0" r="7" data-k="추이|2026-11-18|열연3라인|달성률" data-v="97.98"><title>2026-11-18 열연3라인 달성률 97.98%</title></circle>
+<circle class="hit" cx="784.0" cy="64.1" r="7" data-k="추이|2026-11-19|열연3라인|달성률" data-v="98.02"><title>2026-11-19 열연3라인 달성률 98.02%</title></circle>
+<circle class="hit" cx="824.0" cy="74.4" r="7" data-k="추이|2026-11-20|열연3라인|달성률" data-v="97.48"><title>2026-11-20 열연3라인 달성률 97.48%</title></circle>
+<circle class="hit" cx="864.0" cy="74.9" r="7" data-k="추이|2026-11-21|열연3라인|달성률" data-v="97.46"><title>2026-11-21 열연3라인 달성률 97.46%</title></circle>
+<circle class="hit" cx="904.0" cy="71.8" r="7" data-k="추이|2026-11-22|열연3라인|달성률" data-v="97.62"><title>2026-11-22 열연3라인 달성률 97.62%</title></circle>
+<circle class="hit" cx="944.0" cy="65.3" r="7" data-k="추이|2026-11-23|열연3라인|달성률" data-v="97.96"><title>2026-11-23 열연3라인 달성률 97.96%</title></circle>
+<circle class="hit" cx="984.0" cy="80.5" r="7" data-k="추이|2026-11-24|열연3라인|달성률" data-v="97.17"><title>2026-11-24 열연3라인 달성률 97.17%</title></circle>
+</svg><h3>불량률(%)</h3><svg class="chart" viewBox="0 0 1080 210" role="img" aria-label="일별 불량률">
+<line class="grid" x1="64" y1="180.0" x2="984" y2="180.0"/>
+<text class="tick" x="56" y="184.0" text-anchor="end">0</text>
+<line class="grid" x1="64" y1="128.7" x2="984" y2="128.7"/>
+<text class="tick" x="56" y="132.7" text-anchor="end">2</text>
+<line class="grid" x1="64" y1="77.3" x2="984" y2="77.3"/>
+<text class="tick" x="56" y="81.3" text-anchor="end">4</text>
+<line class="grid" x1="64" y1="26.0" x2="984" y2="26.0"/>
+<text class="tick" x="56" y="30.0" text-anchor="end">6</text>
+<text class="tick" x="64.0" y="200" text-anchor="middle">1</text>
+<text class="tick" x="104.0" y="200" text-anchor="middle">2</text>
+<text class="tick" x="144.0" y="200" text-anchor="middle">3</text>
+<text class="tick" x="184.0" y="200" text-anchor="middle">4</text>
+<text class="tick" x="224.0" y="200" text-anchor="middle">5</text>
+<text class="tick" x="264.0" y="200" text-anchor="middle">6</text>
+<text class="tick" x="304.0" y="200" text-anchor="middle">7</text>
+<text class="tick" x="344.0" y="200" text-anchor="middle">8</text>
+<text class="tick" x="384.0" y="200" text-anchor="middle">9</text>
+<text class="tick" x="424.0" y="200" text-anchor="middle">10</text>
+<text class="tick" x="464.0" y="200" text-anchor="middle">11</text>
+<text class="tick" x="504.0" y="200" text-anchor="middle">12</text>
+<text class="tick" x="544.0" y="200" text-anchor="middle">13</text>
+<text class="tick" x="584.0" y="200" text-anchor="middle">14</text>
+<text class="tick" x="624.0" y="200" text-anchor="middle">15</text>
+<text class="tick" x="664.0" y="200" text-anchor="middle">16</text>
+<text class="tick" x="704.0" y="200" text-anchor="middle">17</text>
+<text class="tick" x="744.0" y="200" text-anchor="middle">18</text>
+<text class="tick" x="784.0" y="200" text-anchor="middle">19</text>
+<text class="tick" x="824.0" y="200" text-anchor="middle">20</text>
+<text class="tick" x="864.0" y="200" text-anchor="middle">21</text>
+<text class="tick" x="904.0" y="200" text-anchor="middle">22</text>
+<text class="tick" x="944.0" y="200" text-anchor="middle">23</text>
+<text class="tick" x="984.0" y="200" text-anchor="middle">24</text>
+<text class="excl" x="984.0" y="16" text-anchor="middle">⚠<title>2026-11-24 합계 제외 3행 (데이터 확인 필요)</title></text>
+<line class="base" x1="984.0" y1="22" x2="984.0" y2="180"/>
+<line class="ref" x1="64" y1="51.7" x2="984" y2="51.7"/>
+<text class="reflabel" x="992" y="55.7">관리한계 5%</text>
+<path class="ln s1" d="M64.0,157.8 L104.0,180.0 L144.0,180.0 L184.0,180.0 L224.0,143.8 L264.0,180.0 L304.0,180.0 L344.0,180.0 L384.0,180.0 L424.0,180.0 L464.0,180.0 L504.0,180.0 L544.0,150.1 L584.0,180.0 L624.0,180.0 L664.0,180.0 L704.0,180.0 L744.0,180.0 L784.0,119.1 L824.0,180.0 L864.0,180.0 L904.0,180.0 L944.0,180.0 L984.0,154.1"/>
+<circle class="dot s1" cx="984.0" cy="154.1" r="4"/>
+<path class="ln s2" d="M64.0,180.0 L104.0,180.0 L144.0,180.0 L184.0,180.0 L224.0,180.0 L264.0,145.1 L304.0,180.0 L344.0,180.0 L384.0,180.0 L424.0,180.0 L464.0,139.5 L504.0,180.0 L544.0,141.2 L584.0,180.0 L624.0,180.0 L664.0,148.0 L704.0,150.5 L744.0,160.7 L784.0,180.0 L824.0,180.0 L864.0,167.4 L904.0,85.6 L944.0,72.3 L984.0,69.9"/>
+<circle class="dot s2" cx="984.0" cy="69.9" r="4"/>
+<path class="ln s3" d="M64.0,180.0 L104.0,180.0 L144.0,180.0 L184.0,180.0 L224.0,180.0 L264.0,180.0 L304.0,180.0 L344.0,162.0 L384.0,180.0 L424.0,144.7 L464.0,180.0 L504.0,156.0 L544.0,180.0 L584.0,180.0 L624.0,180.0 L664.0,180.0 L704.0,180.0 L744.0,180.0 L784.0,146.8 L824.0,145.4 L864.0,180.0 L904.0,180.0 L944.0,145.7 L984.0,180.0"/>
+<circle class="dot s3" cx="984.0" cy="180.0" r="4"/>
+<circle class="hit" cx="64.0" cy="157.8" r="7" data-k="추이|2026-11-01|열연1라인|불량률" data-v="0.87"><title>2026-11-01 열연1라인 불량률 0.87%</title></circle>
+<circle class="hit" cx="104.0" cy="180.0" r="7" data-k="추이|2026-11-02|열연1라인|불량률" data-v="0.00"><title>2026-11-02 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="144.0" cy="180.0" r="7" data-k="추이|2026-11-03|열연1라인|불량률" data-v="0.00"><title>2026-11-03 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="184.0" cy="180.0" r="7" data-k="추이|2026-11-04|열연1라인|불량률" data-v="0.00"><title>2026-11-04 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="224.0" cy="143.8" r="7" data-k="추이|2026-11-05|열연1라인|불량률" data-v="1.41"><title>2026-11-05 열연1라인 불량률 1.41%</title></circle>
+<circle class="hit" cx="264.0" cy="180.0" r="7" data-k="추이|2026-11-06|열연1라인|불량률" data-v="0.00"><title>2026-11-06 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="304.0" cy="180.0" r="7" data-k="추이|2026-11-07|열연1라인|불량률" data-v="0.00"><title>2026-11-07 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="344.0" cy="180.0" r="7" data-k="추이|2026-11-08|열연1라인|불량률" data-v="0.00"><title>2026-11-08 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="384.0" cy="180.0" r="7" data-k="추이|2026-11-09|열연1라인|불량률" data-v="0.00"><title>2026-11-09 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="424.0" cy="180.0" r="7" data-k="추이|2026-11-10|열연1라인|불량률" data-v="0.00"><title>2026-11-10 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="464.0" cy="180.0" r="7" data-k="추이|2026-11-11|열연1라인|불량률" data-v="0.00"><title>2026-11-11 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="504.0" cy="180.0" r="7" data-k="추이|2026-11-12|열연1라인|불량률" data-v="0.00"><title>2026-11-12 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="544.0" cy="150.1" r="7" data-k="추이|2026-11-13|열연1라인|불량률" data-v="1.16"><title>2026-11-13 열연1라인 불량률 1.16%</title></circle>
+<circle class="hit" cx="584.0" cy="180.0" r="7" data-k="추이|2026-11-14|열연1라인|불량률" data-v="0.00"><title>2026-11-14 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="624.0" cy="180.0" r="7" data-k="추이|2026-11-15|열연1라인|불량률" data-v="0.00"><title>2026-11-15 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="664.0" cy="180.0" r="7" data-k="추이|2026-11-16|열연1라인|불량률" data-v="0.00"><title>2026-11-16 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="704.0" cy="180.0" r="7" data-k="추이|2026-11-17|열연1라인|불량률" data-v="0.00"><title>2026-11-17 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="744.0" cy="180.0" r="7" data-k="추이|2026-11-18|열연1라인|불량률" data-v="0.00"><title>2026-11-18 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="784.0" cy="119.1" r="7" data-k="추이|2026-11-19|열연1라인|불량률" data-v="2.37"><title>2026-11-19 열연1라인 불량률 2.37%</title></circle>
+<circle class="hit" cx="824.0" cy="180.0" r="7" data-k="추이|2026-11-20|열연1라인|불량률" data-v="0.00"><title>2026-11-20 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="864.0" cy="180.0" r="7" data-k="추이|2026-11-21|열연1라인|불량률" data-v="0.00"><title>2026-11-21 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="904.0" cy="180.0" r="7" data-k="추이|2026-11-22|열연1라인|불량률" data-v="0.00"><title>2026-11-22 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="944.0" cy="180.0" r="7" data-k="추이|2026-11-23|열연1라인|불량률" data-v="0.00"><title>2026-11-23 열연1라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="984.0" cy="154.1" r="7" data-k="추이|2026-11-24|열연1라인|불량률" data-v="1.01"><title>2026-11-24 열연1라인 불량률 1.01%</title></circle>
+<circle class="hit" cx="64.0" cy="180.0" r="7" data-k="추이|2026-11-01|열연2라인|불량률" data-v="0.00"><title>2026-11-01 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="104.0" cy="180.0" r="7" data-k="추이|2026-11-02|열연2라인|불량률" data-v="0.00"><title>2026-11-02 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="144.0" cy="180.0" r="7" data-k="추이|2026-11-03|열연2라인|불량률" data-v="0.00"><title>2026-11-03 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="184.0" cy="180.0" r="7" data-k="추이|2026-11-04|열연2라인|불량률" data-v="0.00"><title>2026-11-04 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="224.0" cy="180.0" r="7" data-k="추이|2026-11-05|열연2라인|불량률" data-v="0.00"><title>2026-11-05 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="264.0" cy="145.1" r="7" data-k="추이|2026-11-06|열연2라인|불량률" data-v="1.36"><title>2026-11-06 열연2라인 불량률 1.36%</title></circle>
+<circle class="hit" cx="304.0" cy="180.0" r="7" data-k="추이|2026-11-07|열연2라인|불량률" data-v="0.00"><title>2026-11-07 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="344.0" cy="180.0" r="7" data-k="추이|2026-11-08|열연2라인|불량률" data-v="0.00"><title>2026-11-08 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="384.0" cy="180.0" r="7" data-k="추이|2026-11-09|열연2라인|불량률" data-v="0.00"><title>2026-11-09 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="424.0" cy="180.0" r="7" data-k="추이|2026-11-10|열연2라인|불량률" data-v="0.00"><title>2026-11-10 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="464.0" cy="139.5" r="7" data-k="추이|2026-11-11|열연2라인|불량률" data-v="1.58"><title>2026-11-11 열연2라인 불량률 1.58%</title></circle>
+<circle class="hit" cx="504.0" cy="180.0" r="7" data-k="추이|2026-11-12|열연2라인|불량률" data-v="0.00"><title>2026-11-12 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="544.0" cy="141.2" r="7" data-k="추이|2026-11-13|열연2라인|불량률" data-v="1.51"><title>2026-11-13 열연2라인 불량률 1.51%</title></circle>
+<circle class="hit" cx="584.0" cy="180.0" r="7" data-k="추이|2026-11-14|열연2라인|불량률" data-v="0.00"><title>2026-11-14 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="624.0" cy="180.0" r="7" data-k="추이|2026-11-15|열연2라인|불량률" data-v="0.00"><title>2026-11-15 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="664.0" cy="148.0" r="7" data-k="추이|2026-11-16|열연2라인|불량률" data-v="1.25"><title>2026-11-16 열연2라인 불량률 1.25%</title></circle>
+<circle class="hit" cx="704.0" cy="150.5" r="7" data-k="추이|2026-11-17|열연2라인|불량률" data-v="1.15"><title>2026-11-17 열연2라인 불량률 1.15%</title></circle>
+<circle class="hit" cx="744.0" cy="160.7" r="7" data-k="추이|2026-11-18|열연2라인|불량률" data-v="0.75"><title>2026-11-18 열연2라인 불량률 0.75%</title></circle>
+<circle class="hit" cx="784.0" cy="180.0" r="7" data-k="추이|2026-11-19|열연2라인|불량률" data-v="0.00"><title>2026-11-19 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="824.0" cy="180.0" r="7" data-k="추이|2026-11-20|열연2라인|불량률" data-v="0.00"><title>2026-11-20 열연2라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="864.0" cy="167.4" r="7" data-k="추이|2026-11-21|열연2라인|불량률" data-v="0.49"><title>2026-11-21 열연2라인 불량률 0.49%</title></circle>
+<circle class="hit" cx="904.0" cy="85.6" r="7" data-k="추이|2026-11-22|열연2라인|불량률" data-v="3.68"><title>2026-11-22 열연2라인 불량률 3.68%</title></circle>
+<circle class="hit" cx="944.0" cy="72.3" r="7" data-k="추이|2026-11-23|열연2라인|불량률" data-v="4.19"><title>2026-11-23 열연2라인 불량률 4.19%</title></circle>
+<circle class="hit" cx="984.0" cy="69.9" r="7" data-k="추이|2026-11-24|열연2라인|불량률" data-v="4.29"><title>2026-11-24 열연2라인 불량률 4.29%</title></circle>
+<circle class="hit" cx="64.0" cy="180.0" r="7" data-k="추이|2026-11-01|열연3라인|불량률" data-v="0.00"><title>2026-11-01 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="104.0" cy="180.0" r="7" data-k="추이|2026-11-02|열연3라인|불량률" data-v="0.00"><title>2026-11-02 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="144.0" cy="180.0" r="7" data-k="추이|2026-11-03|열연3라인|불량률" data-v="0.00"><title>2026-11-03 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="184.0" cy="180.0" r="7" data-k="추이|2026-11-04|열연3라인|불량률" data-v="0.00"><title>2026-11-04 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="224.0" cy="180.0" r="7" data-k="추이|2026-11-05|열연3라인|불량률" data-v="0.00"><title>2026-11-05 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="264.0" cy="180.0" r="7" data-k="추이|2026-11-06|열연3라인|불량률" data-v="0.00"><title>2026-11-06 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="304.0" cy="180.0" r="7" data-k="추이|2026-11-07|열연3라인|불량률" data-v="0.00"><title>2026-11-07 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="344.0" cy="162.0" r="7" data-k="추이|2026-11-08|열연3라인|불량률" data-v="0.70"><title>2026-11-08 열연3라인 불량률 0.70%</title></circle>
+<circle class="hit" cx="384.0" cy="180.0" r="7" data-k="추이|2026-11-09|열연3라인|불량률" data-v="0.00"><title>2026-11-09 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="424.0" cy="144.7" r="7" data-k="추이|2026-11-10|열연3라인|불량률" data-v="1.38"><title>2026-11-10 열연3라인 불량률 1.38%</title></circle>
+<circle class="hit" cx="464.0" cy="180.0" r="7" data-k="추이|2026-11-11|열연3라인|불량률" data-v="0.00"><title>2026-11-11 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="504.0" cy="156.0" r="7" data-k="추이|2026-11-12|열연3라인|불량률" data-v="0.94"><title>2026-11-12 열연3라인 불량률 0.94%</title></circle>
+<circle class="hit" cx="544.0" cy="180.0" r="7" data-k="추이|2026-11-13|열연3라인|불량률" data-v="0.00"><title>2026-11-13 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="584.0" cy="180.0" r="7" data-k="추이|2026-11-14|열연3라인|불량률" data-v="0.00"><title>2026-11-14 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="624.0" cy="180.0" r="7" data-k="추이|2026-11-15|열연3라인|불량률" data-v="0.00"><title>2026-11-15 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="664.0" cy="180.0" r="7" data-k="추이|2026-11-16|열연3라인|불량률" data-v="0.00"><title>2026-11-16 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="704.0" cy="180.0" r="7" data-k="추이|2026-11-17|열연3라인|불량률" data-v="0.00"><title>2026-11-17 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="744.0" cy="180.0" r="7" data-k="추이|2026-11-18|열연3라인|불량률" data-v="0.00"><title>2026-11-18 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="784.0" cy="146.8" r="7" data-k="추이|2026-11-19|열연3라인|불량률" data-v="1.29"><title>2026-11-19 열연3라인 불량률 1.29%</title></circle>
+<circle class="hit" cx="824.0" cy="145.4" r="7" data-k="추이|2026-11-20|열연3라인|불량률" data-v="1.35"><title>2026-11-20 열연3라인 불량률 1.35%</title></circle>
+<circle class="hit" cx="864.0" cy="180.0" r="7" data-k="추이|2026-11-21|열연3라인|불량률" data-v="0.00"><title>2026-11-21 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="904.0" cy="180.0" r="7" data-k="추이|2026-11-22|열연3라인|불량률" data-v="0.00"><title>2026-11-22 열연3라인 불량률 0.00%</title></circle>
+<circle class="hit" cx="944.0" cy="145.7" r="7" data-k="추이|2026-11-23|열연3라인|불량률" data-v="1.34"><title>2026-11-23 열연3라인 불량률 1.34%</title></circle>
+<circle class="hit" cx="984.0" cy="180.0" r="7" data-k="추이|2026-11-24|열연3라인|불량률" data-v="0.00"><title>2026-11-24 열연3라인 불량률 0.00%</title></circle>
+</svg><details><summary>표로 보기 (날짜 × 라인)</summary><div class="tablewrap"><table><thead><tr><th>일자</th><th class="num">열연1라인<br>생산량</th><th class="num">열연2라인<br>생산량</th><th class="num">열연3라인<br>생산량</th><th class="num">열연1라인<br>달성률</th><th class="num">열연2라인<br>달성률</th><th class="num">열연3라인<br>달성률</th><th class="num">열연1라인<br>불량률</th><th class="num">열연2라인<br>불량률</th><th class="num">열연3라인<br>불량률</th></tr></thead><tbody><tr><td class="nw">2026-11-01</td><td class="num">158.14</td><td class="num">159.01</td><td class="num">149.79</td><td class="num">97.74</td><td class="num">97.25</td><td class="num">97.58</td><td class="num">0.87</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-02</td><td class="num">156.29</td><td class="num">160.58</td><td class="num">131.67</td><td class="num">97.01</td><td class="num">97.44</td><td class="num">97.25</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-03</td><td class="num">122.28</td><td class="num">156.82</td><td class="num">168.29</td><td class="num">96.82</td><td class="num">97.40</td><td class="num">96.72</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-04</td><td class="num">167.10</td><td class="num">137.21</td><td class="num">139.97</td><td class="num">98.12</td><td class="num">98.15</td><td class="num">97.40</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-05</td><td class="num">141.95</td><td class="num">138.62</td><td class="num">147.45</td><td class="num">97.90</td><td class="num">97.48</td><td class="num">97.65</td><td class="num">1.41</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-06</td><td class="num">145.37</td><td class="num">157.22</td><td class="num">134.44</td><td class="num">96.78</td><td class="num">98.39</td><td class="num">97.77</td><td class="num">0.00</td><td class="num">1.36</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-07</td><td class="num">140.59</td><td class="num">152.75</td><td class="num">144.20</td><td class="num">97.09</td><td class="num">95.59</td><td class="num">98.43</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-08</td><td class="num">148.07</td><td class="num">133.05</td><td class="num">140.97</td><td class="num">97.74</td><td class="num">97.97</td><td class="num">97.96</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.70</td></tr><tr><td class="nw">2026-11-09</td><td class="num">155.92</td><td class="num">151.36</td><td class="num">153.31</td><td class="num">98.25</td><td class="num">98.09</td><td class="num">96.97</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-10</td><td class="num">131.42</td><td class="num">154.86</td><td class="num">143.77</td><td class="num">97.20</td><td class="num">96.91</td><td class="num">97.87</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1.38</td></tr><tr><td class="nw">2026-11-11</td><td class="num">160.20</td><td class="num">138.72</td><td class="num">124.18</td><td class="num">97.27</td><td class="num">97.76</td><td class="num">96.41</td><td class="num">0.00</td><td class="num">1.58</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-12</td><td class="num">161.11</td><td class="num">127.41</td><td class="num">159.19</td><td class="num">97.23</td><td class="num">97.41</td><td class="num">96.36</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.94</td></tr><tr><td class="nw">2026-11-13</td><td class="num">139.22</td><td class="num">139.05</td><td class="num">139.77</td><td class="num">96.21</td><td class="num">97.72</td><td class="num">98.71</td><td class="num">1.16</td><td class="num">1.51</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-14</td><td class="num">136.03</td><td class="num">164.04</td><td class="num">162.09</td><td class="num">97.44</td><td class="num">97.53</td><td class="num">97.12</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-15</td><td class="num">160.82</td><td class="num">128.16</td><td class="num">153.38</td><td class="num">97.94</td><td class="num">98.36</td><td class="num">97.38</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-16</td><td class="num">133.75</td><td class="num">153.30</td><td class="num">127.19</td><td class="num">97.63</td><td class="num">97.40</td><td class="num">97.17</td><td class="num">0.00</td><td class="num">1.25</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-17</td><td class="num">160.92</td><td class="num">139.28</td><td class="num">154.43</td><td class="num">97.76</td><td class="num">97.67</td><td class="num">96.82</td><td class="num">0.00</td><td class="num">1.15</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-18</td><td class="num">148.99</td><td class="num">160.79</td><td class="num">131.68</td><td class="num">96.62</td><td class="num">97.27</td><td class="num">97.98</td><td class="num">0.00</td><td class="num">0.75</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-19</td><td class="num">149.70</td><td class="num">138.71</td><td class="num">152.91</td><td class="num">96.52</td><td class="num">96.80</td><td class="num">98.02</td><td class="num">2.37</td><td class="num">0.00</td><td class="num">1.29</td></tr><tr><td class="nw">2026-11-20</td><td class="num">149.08</td><td class="num">152.07</td><td class="num">161.53</td><td class="num">96.37</td><td class="num">97.61</td><td class="num">97.48</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">1.35</td></tr><tr><td class="nw">2026-11-21</td><td class="num">150.67</td><td class="num">155.00</td><td class="num">154.08</td><td class="num">96.83</td><td class="num">98.66</td><td class="num">97.46</td><td class="num">0.00</td><td class="num">0.49</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-22</td><td class="num">150.80</td><td class="num">150.34</td><td class="num">153.07</td><td class="num">96.54</td><td class="num">93.73</td><td class="num">97.62</td><td class="num">0.00</td><td class="num">3.68</td><td class="num">0.00</td></tr><tr><td class="nw">2026-11-23</td><td class="num">154.57</td><td class="num">134.71</td><td class="num">150.37</td><td class="num">97.46</td><td class="num">94.20</td><td class="num">97.96</td><td class="num">0.00</td><td class="num">4.19</td><td class="num">1.34</td></tr><tr><td class="nw">2026-11-24 <span class="badge warn">⚠ 제외 3행</span></td><td class="num">98.21</td><td class="num">141.98</td><td class="num">134.29</td><td class="num">97.72</td><td class="num">95.80</td><td class="num">97.17</td><td class="num">1.01</td><td class="num">4.29</td><td class="num">0.00</td></tr></tbody></table></div></details></section><section class="charts" style="margin-top:16px"><div class="panel"><h2>불량유형별 중량 (누계)</h2><p class="sub">2026-11-01 ~ 2026-11-24 생산 로트의 불량 31건, 조치별로 나눔. 기준일 생산분은 5건.</p><div class="legend"><span><i class="sw s1"></i>스크랩 처리</span><span><i class="sw s2"></i>재작업(정정라인)</span><span><i class="sw s3"></i>등급 하향(B급)</span></div><svg class="chart" viewBox="0 0 520 234" role="img">
+<line class="grid" x1="96.0" y1="8" x2="96.0" y2="208"/>
+<text class="tick" x="96.0" y="226" text-anchor="middle">0</text>
+<line class="grid" x1="197.3" y1="8" x2="197.3" y2="208"/>
+<text class="tick" x="197.3" y="226" text-anchor="middle">10</text>
+<line class="grid" x1="298.7" y1="8" x2="298.7" y2="208"/>
+<text class="tick" x="298.7" y="226" text-anchor="middle">20</text>
+<line class="grid" x1="400.0" y1="8" x2="400.0" y2="208"/>
+<text class="tick" x="400.0" y="226" text-anchor="middle">30</text>
+<text class="rowlabel" x="86" y="32.0" text-anchor="end">스크래치</text>
+<rect x="96.0" y="17.0" width="61.8" height="22" class="seg s1" data-k="불량유형|스크래치|스크랩 처리" data-v="6.30"><title>스크래치 · 스크랩 처리: 6.30톤</title></rect>
+<rect x="159.8" y="17.0" width="64.2" height="22" class="seg s2" data-k="불량유형|스크래치|재작업(정정라인)" data-v="6.53"><title>스크래치 · 재작업(정정라인): 6.53톤</title></rect>
+<path d="M226.0,17.0 H356.6 Q360.6,17.0 360.6,21.0 V35.0 Q360.6,39.0 356.6,39.0 H226.0 Z" class="seg s3" data-k="불량유형|스크래치|등급 하향(B급)" data-v="13.28"><title>스크래치 · 등급 하향(B급): 13.28톤</title></path>
+<text class="value" x="368.6" y="32.0">26.11톤</text>
+<text class="rowlabel" x="86" y="72.0" text-anchor="end">스케일</text>
+<rect x="96.0" y="57.0" width="31.9" height="22" class="seg s1" data-k="불량유형|스케일|스크랩 처리" data-v="3.35"><title>스케일 · 스크랩 처리: 3.35톤</title></rect>
+<path d="M129.9,57.0 H162.6 Q166.6,57.0 166.6,61.0 V75.0 Q166.6,79.0 162.6,79.0 H129.9 Z" class="seg s2" data-k="불량유형|스케일|재작업(정정라인)" data-v="3.62"><title>스케일 · 재작업(정정라인): 3.62톤</title></path>
+<text class="value" x="174.6" y="72.0">6.97톤</text>
+<text class="rowlabel" x="86" y="112.0" text-anchor="end">에지크랙</text>
+<rect x="96.0" y="97.0" width="20.2" height="22" class="seg s1" data-k="불량유형|에지크랙|스크랩 처리" data-v="2.19"><title>에지크랙 · 스크랩 처리: 2.19톤</title></rect>
+<rect x="118.2" y="97.0" width="22.4" height="22" class="seg s2" data-k="불량유형|에지크랙|재작업(정정라인)" data-v="2.41"><title>에지크랙 · 재작업(정정라인): 2.41톤</title></rect>
+<path d="M142.6,97.0 H148.9 Q152.9,97.0 152.9,101.0 V115.0 Q152.9,119.0 148.9,119.0 H142.6 Z" class="seg s3" data-k="불량유형|에지크랙|등급 하향(B급)" data-v="1.02"><title>에지크랙 · 등급 하향(B급): 1.02톤</title></path>
+<text class="value" x="160.9" y="112.0">5.62톤</text>
+<text class="rowlabel" x="86" y="152.0" text-anchor="end">두께편차</text>
+<rect x="96.0" y="137.0" width="18.3" height="22" class="seg s2" data-k="불량유형|두께편차|재작업(정정라인)" data-v="2.00"><title>두께편차 · 재작업(정정라인): 2.00톤</title></rect>
+<path d="M116.3,137.0 H148.7 Q152.7,137.0 152.7,141.0 V155.0 Q152.7,159.0 148.7,159.0 H116.3 Z" class="seg s3" data-k="불량유형|두께편차|등급 하향(B급)" data-v="3.60"><title>두께편차 · 등급 하향(B급): 3.60톤</title></path>
+<text class="value" x="160.7" y="152.0">5.60톤</text>
+<text class="rowlabel" x="86" y="192.0" text-anchor="end">형상불량</text>
+<rect x="96.0" y="177.0" width="27.0" height="22" class="seg s1" data-k="불량유형|형상불량|스크랩 처리" data-v="2.86"><title>형상불량 · 스크랩 처리: 2.86톤</title></rect>
+<path d="M125.0,177.0 H143.1 Q147.1,177.0 147.1,181.0 V195.0 Q147.1,199.0 143.1,199.0 H125.0 Z" class="seg s2" data-k="불량유형|형상불량|재작업(정정라인)" data-v="2.18"><title>형상불량 · 재작업(정정라인): 2.18톤</title></path>
+<text class="value" x="155.1" y="192.0">5.04톤</text>
+<line class="axis" x1="96" y1="8" x2="96" y2="208"/>
+</svg><details><summary>표로 보기 (톤)</summary><div class="tablewrap"><table><thead><tr><th>불량유형</th><th class="num">스크랩 처리</th><th class="num">재작업(정정라인)</th><th class="num">등급 하향(B급)</th><th class="num">합계</th></tr></thead><tbody><tr><td class="nw">스크래치</td><td class="num">6.30</td><td class="num">6.53</td><td class="num">13.28</td><td class="num">26.11</td></tr><tr><td class="nw">스케일</td><td class="num">3.35</td><td class="num">3.62</td><td class="num">0.00</td><td class="num">6.97</td></tr><tr><td class="nw">에지크랙</td><td class="num">2.19</td><td class="num">2.41</td><td class="num">1.02</td><td class="num">5.62</td></tr><tr><td class="nw">두께편차</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">3.60</td><td class="num">5.60</td></tr><tr><td class="nw">형상불량</td><td class="num">2.86</td><td class="num">2.18</td><td class="num">0.00</td><td class="num">5.04</td></tr></tbody></table></div></details></div><div class="panel"><h2>교대조·근무별 생산량 (누계)</h2><p class="sub">2026-11-01 ~ 2026-11-24. 진한 부분이 기준일 생산량. 오른쪽은 누계 달성률.</p><div class="legend"><span><i class="sw prev"></i>2026-11-01 ~ 전날</span><span><i class="sw s1"></i>기준일</span></div><svg class="chart" viewBox="0 0 520 354" role="img">
+<line class="grid" x1="96.0" y1="8" x2="96.0" y2="328"/>
+<text class="tick" x="96.0" y="346" text-anchor="middle">0</text>
+<line class="grid" x1="170.7" y1="8" x2="170.7" y2="328"/>
+<text class="tick" x="170.7" y="346" text-anchor="middle">500</text>
+<line class="grid" x1="245.3" y1="8" x2="245.3" y2="328"/>
+<text class="tick" x="245.3" y="346" text-anchor="middle">1,000</text>
+<line class="grid" x1="320.0" y1="8" x2="320.0" y2="328"/>
+<text class="tick" x="320.0" y="346" text-anchor="middle">1,500</text>
+<text class="rowlabel" x="86" y="32.0" text-anchor="end">A조 · 주간</text>
+<path d="M96.0,17.0 H290.4 Q294.4,17.0 294.4,21.0 V35.0 Q294.4,39.0 290.4,39.0 H96.0 Z" class="seg prev" data-k="교대|A조 · 주간|전날까지" data-v="1328.51"><title>A조 · 주간 · 전날까지: 1,328.51톤 (로트 54개, 계획 1,367.90톤)</title></path>
+<text class="value" x="302.4" y="32.0">1,328.51톤</text>
+<text class="side" x="516" y="32.0" text-anchor="end">달성률 97.12%</text>
+<text class="rowlabel" x="86" y="72.0" text-anchor="end">A조 · 야간</text>
+<path d="M96.0,57.0 H293.7 Q297.7,57.0 297.7,61.0 V75.0 Q297.7,79.0 293.7,79.0 H96.0 Z" class="seg prev" data-k="교대|A조 · 야간|전날까지" data-v="1350.60"><title>A조 · 야간 · 전날까지: 1,350.60톤 (로트 54개, 계획 1,384.20톤)</title></path>
+<text class="value" x="305.7" y="72.0">1,350.60톤</text>
+<text class="side" x="516" y="72.0" text-anchor="end">달성률 97.57%</text>
+<text class="rowlabel" x="86" y="112.0" text-anchor="end">B조 · 주간</text>
+<rect x="96.0" y="97.0" width="167.1" height="22" class="seg prev" data-k="교대|B조 · 주간|전날까지" data-v="1132.21"><title>B조 · 주간 · 전날까지: 1,132.21톤 (로트 52개, 계획 1,319.30톤)</title></rect>
+<path d="M265.1,97.0 H284.7 Q288.7,97.0 288.7,101.0 V115.0 Q288.7,119.0 284.7,119.0 H265.1 Z" class="seg s1" data-k="교대|B조 · 주간|기준일" data-v="158.37"><title>B조 · 주간 · 기준일: 158.37톤 (로트 52개, 계획 1,319.30톤)</title></path>
+<text class="value" x="296.7" y="112.0">1,290.58톤</text>
+<text class="side" x="516" y="112.0" text-anchor="end">달성률 97.82%</text>
+<text class="rowlabel" x="86" y="152.0" text-anchor="end">B조 · 야간</text>
+<path d="M96.0,137.0 H286.6 Q290.6,137.0 290.6,141.0 V155.0 Q290.6,159.0 286.6,159.0 H96.0 Z" class="seg prev" data-k="교대|B조 · 야간|전날까지" data-v="1303.35"><title>B조 · 야간 · 전날까지: 1,303.35톤 (로트 54개, 계획 1,340.30톤)</title></path>
+<text class="value" x="298.6" y="152.0">1,303.35톤</text>
+<text class="side" x="516" y="152.0" text-anchor="end">달성률 97.24%</text>
+<text class="rowlabel" x="86" y="192.0" text-anchor="end">C조 · 주간</text>
+<path d="M96.0,177.0 H286.6 Q290.6,177.0 290.6,181.0 V195.0 Q290.6,199.0 286.6,199.0 H96.0 Z" class="seg prev" data-k="교대|C조 · 주간|전날까지" data-v="1303.28"><title>C조 · 주간 · 전날까지: 1,303.28톤 (로트 54개, 계획 1,348.90톤)</title></path>
+<text class="value" x="298.6" y="192.0">1,303.28톤</text>
+<text class="side" x="516" y="192.0" text-anchor="end">달성률 96.62%</text>
+<text class="rowlabel" x="86" y="232.0" text-anchor="end">C조 · 야간</text>
+<rect x="96.0" y="217.0" width="160.2" height="22" class="seg prev" data-k="교대|C조 · 야간|전날까지" data-v="1086.28"><title>C조 · 야간 · 전날까지: 1,086.28톤 (로트 54개, 계획 1,340.70톤)</title></rect>
+<path d="M258.2,217.0 H286.5 Q290.5,217.0 290.5,221.0 V235.0 Q290.5,239.0 286.5,239.0 H258.2 Z" class="seg s1" data-k="교대|C조 · 야간|기준일" data-v="216.11"><title>C조 · 야간 · 기준일: 216.11톤 (로트 54개, 계획 1,340.70톤)</title></path>
+<text class="value" x="298.5" y="232.0">1,302.39톤</text>
+<text class="side" x="516" y="232.0" text-anchor="end">달성률 97.14%</text>
+<text class="rowlabel" x="86" y="272.0" text-anchor="end">D조 · 주간</text>
+<path d="M96.0,257.0 H287.6 Q291.6,257.0 291.6,261.0 V275.0 Q291.6,279.0 287.6,279.0 H96.0 Z" class="seg prev" data-k="교대|D조 · 주간|전날까지" data-v="1309.88"><title>D조 · 주간 · 전날까지: 1,309.88톤 (로트 54개, 계획 1,345.10톤)</title></path>
+<text class="value" x="299.6" y="272.0">1,309.88톤</text>
+<text class="side" x="516" y="272.0" text-anchor="end">달성률 97.38%</text>
+<text class="rowlabel" x="86" y="312.0" text-anchor="end">D조 · 야간</text>
+<path d="M96.0,297.0 H296.5 Q300.5,297.0 300.5,301.0 V315.0 Q300.5,319.0 296.5,319.0 H96.0 Z" class="seg prev" data-k="교대|D조 · 야간|전날까지" data-v="1369.67"><title>D조 · 야간 · 전날까지: 1,369.67톤 (로트 54개, 계획 1,404.90톤)</title></path>
+<text class="value" x="308.5" y="312.0">1,369.67톤</text>
+<text class="side" x="516" y="312.0" text-anchor="end">달성률 97.49%</text>
+<line class="axis" x1="96" y1="8" x2="96" y2="328"/>
+</svg></div></section><section class="panel"><h2>강종별 두께 편차 분포 (누계)</h2><p class="sub">2026-11-01 ~ 2026-11-24 생산 로트 429개의 실측 두께 − 목표 두께(mm). 회색 띠는 강종별 두께 공차. 불합격은 인장강도 때문일 수도 있어 띠 안에 있을 수 있습니다.</p><div class="legend"><span><i class="sw pt0"></i>11월 로트</span><span><i class="sw today"></i>기준일 로트</span><span><i class="sw fail"></i>불합격</span><span><i class="sw odd"></i>⚠ 판정과 규격 불일치</span></div><svg class="chart" viewBox="0 0 1080 308" role="img" aria-label="강종별 두께 편차">
+<line class="grid" x1="96.0" y1="8" x2="96.0" y2="278"/>
+<text class="tick" x="96.0" y="298" text-anchor="middle">-0.60</text>
+<line class="grid" x1="235.0" y1="8" x2="235.0" y2="278"/>
+<text class="tick" x="235.0" y="298" text-anchor="middle">-0.40</text>
+<line class="grid" x1="374.0" y1="8" x2="374.0" y2="278"/>
+<text class="tick" x="374.0" y="298" text-anchor="middle">-0.20</text>
+<line class="axis" x1="513.0" y1="8" x2="513.0" y2="278"/>
+<text class="tick" x="513.0" y="298" text-anchor="middle">0</text>
+<line class="grid" x1="652.0" y1="8" x2="652.0" y2="278"/>
+<text class="tick" x="652.0" y="298" text-anchor="middle">+0.20</text>
+<line class="grid" x1="791.0" y1="8" x2="791.0" y2="278"/>
+<text class="tick" x="791.0" y="298" text-anchor="middle">+0.40</text>
+<line class="grid" x1="930.0" y1="8" x2="930.0" y2="278"/>
+<text class="tick" x="930.0" y="298" text-anchor="middle">+0.60</text>
+<g data-k="강종|SPHC" data-v="98">
+<rect class="band" x="408.8" y="14" width="208.5" height="42"><title>SPHC 두께 공차 ±0.15mm</title></rect>
+<text class="rowlabel" x="86" y="39.0" text-anchor="end">SPHC</text>
+<text class="side" x="1076" y="39.0" text-anchor="end" data-k="불합격|SPHC" data-v="4">98개 · 불합격 4 · 공차 ±0.15</text>
+<circle class="pt" cx="491.5" cy="21.7" r="3"><title>HR2611-0003 SPHC (2026-11-01) 편차 -0.031mm (목표 4.8 / 실측 4.769) · 인장 350MPa · 판정 합격</title></circle>
+<circle class="pt" cx="501.9" cy="29.2" r="3"><title>HR2611-0009 SPHC (2026-11-01) 편차 -0.016mm (목표 9.6 / 실측 9.584) · 인장 349.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="485.2" cy="22.8" r="3"><title>HR2611-0022 SPHC (2026-11-02) 편차 -0.040mm (목표 4.2 / 실측 4.16) · 인장 337.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="552.6" cy="47.9" r="3"><title>HR2611-0024 SPHC (2026-11-02) 편차 +0.057mm (목표 7.7 / 실측 7.757) · 인장 343.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="549.1" cy="30.2" r="3"><title>HR2611-0028 SPHC (2026-11-02) 편차 +0.052mm (목표 8.2 / 실측 8.252) · 인장 325.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="504.0" cy="37.7" r="3"><title>HR2611-0034 SPHC (2026-11-02) 편차 -0.013mm (목표 11.6 / 실측 11.587) · 인장 385.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="488.0" cy="28.9" r="3"><title>HR2611-0036 SPHC (2026-11-02) 편차 -0.036mm (목표 5.6 / 실측 5.564) · 인장 312.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="517.2" cy="48.9" r="3"><title>HR2611-0043 SPHC (2026-11-03) 편차 +0.006mm (목표 2.6 / 실측 2.606) · 인장 315.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="578.3" cy="31.3" r="3"><title>HR2611-0047 SPHC (2026-11-03) 편차 +0.094mm (목표 5.1 / 실측 5.194) · 인장 294.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="509.5" cy="26.2" r="3"><title>HR2611-0052 SPHC (2026-11-03) 편차 -0.005mm (목표 3.6 / 실측 3.595) · 인장 345.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="533.2" cy="29.9" r="3"><title>HR2611-0055 SPHC (2026-11-04) 편차 +0.029mm (목표 8.8 / 실측 8.829) · 인장 332.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="562.3" cy="34.7" r="3"><title>HR2611-0077 SPHC (2026-11-05) 편차 +0.071mm (목표 9.7 / 실측 9.771) · 인장 355.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="522.0" cy="25.8" r="3"><title>HR2611-0079 SPHC (2026-11-05) 편차 +0.013mm (목표 3.7 / 실측 3.713) · 인장 314MPa · 판정 합격</title></circle>
+<circle class="pt" cx="496.3" cy="51.0" r="3"><title>HR2611-0081 SPHC (2026-11-05) 편차 -0.024mm (목표 10.7 / 실측 10.676) · 인장 296.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="466.4" cy="45.9" r="3"><title>HR2611-0086 SPHC (2026-11-05) 편차 -0.067mm (목표 4.5 / 실측 4.433) · 인장 338.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="493.5" cy="24.5" r="3"><title>HR2611-0087 SPHC (2026-11-05) 편차 -0.028mm (목표 2.2 / 실측 2.172) · 인장 321.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="444.2" cy="49.6" r="3"><title>HR2611-0089 SPHC (2026-11-05) 편차 -0.099mm (목표 10.7 / 실측 10.601) · 인장 314.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="510.2" cy="44.5" r="3"><title>HR2611-0094 SPHC (2026-11-06) 편차 -0.004mm (목표 11.4 / 실측 11.396) · 인장 383.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="540.8" cy="25.5" r="3"><title>HR2611-0106 SPHC (2026-11-06) 편차 +0.040mm (목표 7.8 / 실측 7.84) · 인장 364.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="502.6" cy="38.1" r="3"><title>HR2611-0107 SPHC (2026-11-06) 편차 -0.015mm (목표 7.7 / 실측 7.685) · 인장 326.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="481.0" cy="36.7" r="3"><title>HR2611-0115 SPHC (2026-11-07) 편차 -0.046mm (목표 7.5 / 실측 7.454) · 인장 382.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="503.3" cy="19.0" r="3"><title>HR2611-0119 SPHC (2026-11-07) 편차 -0.014mm (목표 3.3 / 실측 3.286) · 인장 301.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="492.8" cy="26.5" r="3"><title>HR2611-0125 SPHC (2026-11-07) 편차 -0.029mm (목표 10 / 실측 9.971) · 인장 371.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="496.3" cy="34.0" r="3"><title>HR2611-0131 SPHC (2026-11-08) 편차 -0.024mm (목표 4.2 / 실측 4.176) · 인장 361.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="533.9" cy="25.1" r="3"><title>HR2611-0133 SPHC (2026-11-08) 편차 +0.030mm (목표 8.6 / 실측 8.63) · 인장 300.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="483.8" cy="43.8" r="3"><title>HR2611-0148 SPHC (2026-11-09) 편차 -0.042mm (목표 6.8 / 실측 6.758) · 인장 322.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="468.5" cy="47.6" r="3"><title>HR2611-0151 SPHC (2026-11-09) 편차 -0.064mm (목표 8.1 / 실측 8.036) · 인장 347.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="503.3" cy="38.7" r="3"><title>HR2611-0153 SPHC (2026-11-09) 편차 -0.014mm (목표 4.1 / 실측 4.086) · 인장 327.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="499.8" cy="51.3" r="3"><title>HR2611-0154 SPHC (2026-11-09) 편차 -0.019mm (목표 6.5 / 실측 6.481) · 인장 318.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="523.4" cy="29.9" r="3"><title>HR2611-0155 SPHC (2026-11-09) 편차 +0.015mm (목표 8.8 / 실측 8.815) · 인장 342MPa · 판정 합격</title></circle>
+<circle class="pt" cx="531.1" cy="42.5" r="3"><title>HR2611-0156 SPHC (2026-11-09) 편차 +0.026mm (목표 3 / 실측 3.026) · 인장 294.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="478.2" cy="33.6" r="3"><title>HR2611-0158 SPHC (2026-11-09) 편차 -0.050mm (목표 11.8 / 실측 11.75) · 인장 385MPa · 판정 합격</title></circle>
+<circle class="pt" cx="588.8" cy="46.2" r="3"><title>HR2611-0159 SPHC (2026-11-09) 편차 +0.109mm (목표 2.2 / 실측 2.309) · 인장 343.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="553.3" cy="28.5" r="3"><title>HR2611-0163 SPHC (2026-11-10) 편차 +0.058mm (목표 7.4 / 실측 7.458) · 인장 297.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="518.6" cy="23.4" r="3"><title>HR2611-0168 SPHC (2026-11-10) 편차 +0.008mm (목표 2.7 / 실측 2.708) · 인장 362.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="558.9" cy="36.0" r="3"><title>HR2611-0169 SPHC (2026-11-10) 편차 +0.066mm (목표 11.2 / 실측 11.266) · 인장 321.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="494.2" cy="48.6" r="3"><title>HR2611-0170 SPHC (2026-11-10) 편차 -0.027mm (목표 9.2 / 실측 9.173) · 인장 288.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="513.7" cy="39.8" r="3"><title>HR2611-0172 SPHC (2026-11-10) 편차 +0.001mm (목표 11.7 / 실측 11.701) · 인장 321.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="526.9" cy="38.4" r="3"><title>HR2611-0180 SPHC (2026-11-10) 편차 +0.020mm (목표 6.9 / 실측 6.92) · 인장 372.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="494.2" cy="24.5" r="3"><title>HR2611-0187 SPHC (2026-11-11) 편차 -0.027mm (목표 8.6 / 실측 8.573) · 인장 354.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="492.8" cy="37.0" r="3"><title>HR2611-0188 SPHC (2026-11-11) 편차 -0.029mm (목표 7.5 / 실측 7.471) · 인장 336.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="543.6" cy="40.8" r="3"><title>HR2611-0191 SPHC (2026-11-11) 편차 +0.044mm (목표 4.5 / 실측 4.544) · 인장 389.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="529.0" cy="19.4" r="3"><title>HR2611-0192 SPHC (2026-11-11) 편차 +0.023mm (목표 8.2 / 실측 8.223) · 인장 348.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="571.4" cy="43.2" r="3"><title>HR2611-0202 SPHC (2026-11-12) 편차 +0.084mm (목표 11.2 / 실측 11.284) · 인장 310.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="501.2" cy="41.8" r="3"><title>HR2611-0210 SPHC (2026-11-12) 편차 -0.017mm (목표 5.2 / 실측 5.183) · 인장 299.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="522.0" cy="45.5" r="3"><title>HR2611-0213 SPHC (2026-11-12) 편차 +0.013mm (목표 2.9 / 실측 2.913) · 인장 329.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="485.2" cy="24.1" r="3"><title>HR2611-0214 SPHC (2026-11-12) 편차 -0.040mm (목표 8.2 / 실측 8.16) · 인장 375.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="467.8" cy="36.7" r="3"><title>HR2611-0215 SPHC (2026-11-12) 편차 -0.065mm (목표 2.2 / 실측 2.135) · 인장 375.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="545.7" cy="27.9" r="3"><title>HR2611-0217 SPHC (2026-11-13) 편차 +0.047mm (목표 3.7 / 실측 3.747) · 인장 323.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="467.1" cy="40.4" r="3"><title>HR2611-0218 SPHC (2026-11-13) 편차 -0.066mm (목표 8.3 / 실측 8.234) · 인장 320.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="501.9" cy="22.8" r="3"><title>HR2611-0222 SPHC (2026-11-13) 편차 -0.016mm (목표 4 / 실측 3.984) · 인장 328.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="532.5" cy="42.8" r="3"><title>HR2611-0229 SPHC (2026-11-13) 편차 +0.028mm (목표 8.6 / 실측 8.628) · 인장 358MPa · 판정 합격</title></circle>
+<circle class="pt" cx="563.0" cy="34.0" r="3"><title>HR2611-0231 SPHC (2026-11-13) 편차 +0.072mm (목표 11.7 / 실측 11.772) · 인장 293.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="520.0" cy="37.7" r="3"><title>HR2611-0234 SPHC (2026-11-13) 편차 +0.010mm (목표 11.7 / 실측 11.71) · 인장 360MPa · 판정 합격</title></circle>
+<circle class="pt" cx="507.4" cy="50.3" r="3"><title>HR2611-0235 SPHC (2026-11-14) 편차 -0.008mm (목표 6.1 / 실측 6.092) · 인장 285.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="479.6" cy="48.9" r="3"><title>HR2611-0243 SPHC (2026-11-14) 편차 -0.048mm (목표 6.8 / 실측 6.752) · 인장 298.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="551.9" cy="24.8" r="3"><title>HR2611-0260 SPHC (2026-11-15) 편차 +0.056mm (목표 11.2 / 실측 11.256) · 인장 372.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="614.5" cy="41.1" r="3"><title>HR2611-0264 SPHC (2026-11-15) 편차 +0.146mm (목표 11.8 / 실측 11.946) · 인장 356.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="548.4" cy="32.3" r="3"><title>HR2611-0266 SPHC (2026-11-15) 편차 +0.051mm (목표 10.3 / 실측 10.351) · 인장 323.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="563.0" cy="44.9" r="3"><title>HR2611-0267 SPHC (2026-11-15) 편차 +0.072mm (목표 9.5 / 실측 9.572) · 인장 376.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="556.8" cy="30.9" r="3"><title>HR2611-0274 SPHC (2026-11-16) 편차 +0.063mm (목표 7.3 / 실측 7.363) · 인장 362.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="534.5" cy="47.2" r="3"><title>HR2611-0278 SPHC (2026-11-16) 편차 +0.031mm (목표 10.8 / 실측 10.831) · 인장 358MPa · 판정 합격</title></circle>
+<circle class="pt" cx="520.6" cy="38.4" r="3"><title>HR2611-0280 SPHC (2026-11-16) 편차 +0.011mm (목표 8.6 / 실측 8.611) · 인장 370.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="475.5" cy="29.6" r="3"><title>HR2611-0282 SPHC (2026-11-16) 편차 -0.054mm (목표 6.5 / 실측 6.446) · 인장 385.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="529.7" cy="37.0" r="3"><title>HR2611-0288 SPHC (2026-11-16) 편차 +0.024mm (목표 10.6 / 실측 10.624) · 인장 326.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="552.6" cy="48.3" r="3"><title>HR2611-0297 SPHC (2026-11-17) 편차 +0.057mm (목표 7.4 / 실측 7.457) · 인장 289.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="497.0" cy="38.1" r="3"><title>HR2611-0307 SPHC (2026-11-18) 편차 -0.023mm (목표 4.8 / 실측 4.777) · 인장 331.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="558.9" cy="41.8" r="3"><title>HR2611-0310 SPHC (2026-11-18) 편차 +0.066mm (목표 9.7 / 실측 9.766) · 인장 295.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="551.9" cy="20.4" r="3"><title>HR2611-0311 SPHC (2026-11-18) 편차 +0.056mm (목표 11.7 / 실측 11.756) · 인장 388.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="581.1" cy="27.9" r="3"><title>HR2611-0317 SPHC (2026-11-18) 편차 +0.098mm (목표 10.3 / 실측 10.398) · 인장 375MPa · 판정 합격</title></circle>
+<circle class="pt" cx="519.3" cy="31.6" r="3"><title>HR2611-0320 SPHC (2026-11-18) 편차 +0.009mm (목표 7.6 / 실측 7.609) · 인장 302.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="556.1" cy="35.3" r="3"><title>HR2611-0323 SPHC (2026-11-18) 편차 +0.062mm (목표 8.6 / 실측 8.662) · 인장 331.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="542.2" cy="30.2" r="3"><title>HR2611-0328 SPHC (2026-11-19) 편차 +0.042mm (목표 10.9 / 실측 10.942) · 인장 292.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="525.5" cy="42.8" r="3"><title>HR2611-0329 SPHC (2026-11-19) 편차 +0.018mm (목표 9.1 / 실측 9.118) · 인장 386MPa · 판정 합격</title></circle>
+<circle class="pt" cx="578.3" cy="37.7" r="3"><title>HR2611-0334 SPHC (2026-11-19) 편차 +0.094mm (목표 2.3 / 실측 2.394) · 인장 325.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="469.2" cy="23.8" r="3"><title>HR2611-0341 SPHC (2026-11-19) 편차 -0.063mm (목표 3.4 / 실측 3.337) · 인장 327.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="536.6" cy="38.7" r="3"><title>HR2611-0353 SPHC (2026-11-20) 편차 +0.034mm (목표 10.2 / 실측 10.234) · 인장 363.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="457.4" cy="46.2" r="3"><title>HR2611-0359 SPHC (2026-11-20) 편차 -0.080mm (목표 5.7 / 실측 5.62) · 인장 324.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="458.8" cy="37.4" r="3"><title>HR2611-0361 SPHC (2026-11-21) 편차 -0.078mm (목표 5.5 / 실측 5.422) · 인장 302.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="440.7" cy="44.9" r="3"><title>HR2611-0367 SPHC (2026-11-21) 편차 -0.104mm (목표 8.4 / 실측 8.296) · 인장 336.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="532.5" cy="36.0" r="3"><title>HR2611-0369 SPHC (2026-11-21) 편차 +0.028mm (목표 8.2 / 실측 8.228) · 인장 337.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="512.3" cy="30.9" r="3"><title>HR2611-0374 SPHC (2026-11-21) 편차 -0.001mm (목표 11.2 / 실측 11.199) · 인장 353.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="474.1" cy="22.1" r="3"><title>HR2611-0376 SPHC (2026-11-21) 편차 -0.056mm (목표 10.7 / 실측 10.644) · 인장 351.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="432.4" cy="34.7" r="3"><title>HR2611-0377 SPHC (2026-11-21) 편차 -0.116mm (목표 2.1 / 실측 1.984) · 인장 338.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="492.1" cy="47.2" r="3"><title>HR2611-0378 SPHC (2026-11-21) 편차 -0.030mm (목표 5.4 / 실측 5.37) · 인장 355.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="542.2" cy="29.6" r="3"><title>HR2611-0382 SPHC (2026-11-22) 편차 +0.042mm (목표 11.8 / 실측 11.842) · 인장 329.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="503.3" cy="49.6" r="3"><title>HR2611-0389 SPHC (2026-11-22) 편차 -0.014mm (목표 10.7 / 실측 10.686) · 인장 387.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="555.4" cy="23.1" r="3"><title>HR2611-0395 SPHC (2026-11-22) 편차 +0.061mm (목표 9.6 / 실측 9.661) · 인장 332.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="545.0" cy="38.1" r="3"><title>HR2611-0407 SPHC (2026-11-23) 편차 +0.046mm (목표 8.2 / 실측 8.246) · 인장 367.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="465.0" cy="50.6" r="3"><title>HR2611-0408 SPHC (2026-11-23) 편차 -0.069mm (목표 3.2 / 실측 3.131) · 인장 288.3MPa · 판정 합격</title></circle>
+<circle class="pt today" cx="488.7" cy="40.4" r="4.5"><title>HR2611-0418 SPHC (2026-11-24) 편차 -0.035mm (목표 7 / 실측 6.965) · 인장 339.4MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="532.5" cy="31.6" r="4.5"><title>HR2611-0420 SPHC (2026-11-24) 편차 +0.028mm (목표 11.1 / 실측 11.128) · 인장 290.4MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="478.2" cy="35.3" r="4.5"><title>HR2611-0423 SPHC (2026-11-24) 편차 -0.050mm (목표 8.3 / 실측 8.25) · 인장 296.6MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="552.6" cy="26.5" r="4.5"><title>HR2611-0425 SPHC (2026-11-24) 편차 +0.057mm (목표 8.9 / 실측 8.957) · 인장 310.9MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt fail" cx="397.6" cy="20.0" r="4.5"><title>HR2611-0038 SPHC (2026-11-03) 편차 -0.166mm (목표 9.4 / 실측 9.234) · 인장 343.6MPa · 판정 불합격 · 불합격</title></circle>
+<circle class="pt fail" cx="654.1" cy="40.1" r="4.5"><title>HR2611-0045 SPHC (2026-11-03) 편차 +0.203mm (목표 9.4 / 실측 9.603) · 인장 384.1MPa · 판정 불합격 · 불합격</title></circle>
+<circle class="pt fail" cx="617.9" cy="31.6" r="4.5"><title>HR2611-0120 SPHC (2026-11-07) 편차 +0.151mm (목표 9.9 / 실측 10.051) · 인장 385MPa · 판정 불합격 · 불합격</title></circle>
+<circle class="pt fail" cx="405.3" cy="43.2" r="4.5"><title>HR2611-0302 SPHC (2026-11-17) 편차 -0.155mm (목표 5.7 / 실측 5.545) · 인장 357.2MPa · 판정 불합격 · 불합격</title></circle>
+</g>
+<g data-k="강종|SS275" data-v="134">
+<rect class="band" x="339.2" y="68" width="347.5" height="42"><title>SS275 두께 공차 ±0.25mm</title></rect>
+<text class="rowlabel" x="86" y="93.0" text-anchor="end">SS275</text>
+<text class="side" x="1076" y="93.0" text-anchor="end" data-k="불합격|SS275" data-v="3">134개 · 불합격 3 · 공차 ±0.25</text>
+<circle class="pt" cx="589.5" cy="104.6" r="3"><title>HR2611-0008 SS275 (2026-11-01) 편차 +0.110mm (목표 9.7 / 실측 9.81) · 인장 474.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="556.8" cy="99.5" r="3"><title>HR2611-0013 SS275 (2026-11-01) 편차 +0.063mm (목표 6.2 / 실측 6.263) · 인장 506.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="506.1" cy="80.5" r="3"><title>HR2611-0025 SS275 (2026-11-02) 편차 -0.010mm (목표 4.2 / 실측 4.19) · 인장 459.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="504.0" cy="93.1" r="3"><title>HR2611-0026 SS275 (2026-11-02) 편차 -0.013mm (목표 7.9 / 실측 7.887) · 인장 487.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="525.5" cy="105.7" r="3"><title>HR2611-0027 SS275 (2026-11-02) 편차 +0.018mm (목표 11.2 / 실측 11.218) · 인장 442.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.1" cy="95.5" r="3"><title>HR2611-0037 SS275 (2026-11-03) 편차 +0.003mm (목표 3 / 실측 3.003) · 인장 505.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="576.9" cy="99.2" r="3"><title>HR2611-0040 SS275 (2026-11-03) 편차 +0.092mm (목표 9.8 / 실측 9.892) · 인장 435.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="522.0" cy="90.4" r="3"><title>HR2611-0042 SS275 (2026-11-03) 편차 +0.013mm (목표 7.8 / 실측 7.813) · 인장 444.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="425.4" cy="81.5" r="3"><title>HR2611-0044 SS275 (2026-11-03) 편차 -0.126mm (목표 10.1 / 실측 9.974) · 인장 445.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="493.5" cy="97.8" r="3"><title>HR2611-0048 SS275 (2026-11-03) 편차 -0.028mm (목표 9.4 / 실측 9.372) · 인장 514MPa · 판정 합격</title></circle>
+<circle class="pt" cx="545.0" cy="76.4" r="3"><title>HR2611-0049 SS275 (2026-11-03) 편차 +0.046mm (목표 2.5 / 실측 2.546) · 인장 438.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="371.9" cy="92.7" r="3"><title>HR2611-0053 SS275 (2026-11-03) 편차 -0.203mm (목표 5 / 실측 4.797) · 인장 456.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="467.8" cy="87.6" r="3"><title>HR2611-0058 SS275 (2026-11-04) 편차 -0.065mm (목표 3 / 실측 2.935) · 인장 434MPa · 판정 합격</title></circle>
+<circle class="pt" cx="410.8" cy="91.4" r="3"><title>HR2611-0061 SS275 (2026-11-04) 편차 -0.147mm (목표 4.8 / 실측 4.653) · 인장 445MPa · 판정 합격</title></circle>
+<circle class="pt" cx="566.5" cy="82.5" r="3"><title>HR2611-0063 SS275 (2026-11-04) 편차 +0.077mm (목표 7.2 / 실측 7.277) · 인장 475.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="541.5" cy="95.1" r="3"><title>HR2611-0064 SS275 (2026-11-04) 편차 +0.041mm (목표 7.1 / 실측 7.141) · 인장 434.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="519.9" cy="86.3" r="3"><title>HR2611-0066 SS275 (2026-11-04) 편차 +0.010mm (목표 10.4 / 실측 10.41) · 인장 522.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="402.5" cy="81.2" r="3"><title>HR2611-0071 SS275 (2026-11-04) 편차 -0.159mm (목표 5.3 / 실측 5.141) · 인장 450.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="542.9" cy="93.8" r="3"><title>HR2611-0072 SS275 (2026-11-04) 편차 +0.043mm (목표 9.2 / 실측 9.243) · 인장 488.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="435.2" cy="72.3" r="3"><title>HR2611-0073 SS275 (2026-11-05) 편차 -0.112mm (목표 11.6 / 실측 11.488) · 인장 437.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="403.9" cy="74.7" r="3"><title>HR2611-0084 SS275 (2026-11-05) 편차 -0.157mm (목표 4.3 / 실측 4.143) · 인장 518.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="636.0" cy="87.3" r="3"><title>HR2611-0085 SS275 (2026-11-05) 편차 +0.177mm (목표 11 / 실측 11.177) · 인장 482.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="440.7" cy="82.2" r="3"><title>HR2611-0090 SS275 (2026-11-05) 편차 -0.104mm (목표 5.3 / 실측 5.196) · 인장 428.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="550.5" cy="102.3" r="3"><title>HR2611-0097 SS275 (2026-11-06) 편차 +0.054mm (목표 9.2 / 실측 9.254) · 인장 502.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="526.2" cy="72.0" r="3"><title>HR2611-0100 SS275 (2026-11-06) 편차 +0.019mm (목표 10.2 / 실측 10.219) · 인장 461.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="574.9" cy="88.3" r="3"><title>HR2611-0104 SS275 (2026-11-06) 편차 +0.089mm (목표 7.4 / 실측 7.489) · 인장 474MPa · 판정 합격</title></circle>
+<circle class="pt" cx="454.6" cy="100.9" r="3"><title>HR2611-0105 SS275 (2026-11-06) 편차 -0.084mm (목표 10.6 / 실측 10.516) · 인장 472.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="568.6" cy="95.8" r="3"><title>HR2611-0110 SS275 (2026-11-07) 편차 +0.080mm (목표 11.7 / 실측 11.78) · 인장 430.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="468.5" cy="81.9" r="3"><title>HR2611-0117 SS275 (2026-11-07) 편차 -0.064mm (목표 7.7 / 실측 7.636) · 인장 445.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="422.6" cy="101.9" r="3"><title>HR2611-0124 SS275 (2026-11-07) 편차 -0.130mm (목표 3.2 / 실측 3.07) · 인장 433.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="506.7" cy="93.1" r="3"><title>HR2611-0126 SS275 (2026-11-07) 편차 -0.009mm (목표 9.9 / 실측 9.891) · 인장 507.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="345.5" cy="105.7" r="3"><title>HR2611-0127 SS275 (2026-11-08) 편차 -0.241mm (목표 2.2 / 실측 1.959) · 인장 464.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="550.5" cy="104.3" r="3"><title>HR2611-0135 SS275 (2026-11-08) 편차 +0.054mm (목표 11.5 / 실측 11.554) · 인장 504.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="551.2" cy="82.9" r="3"><title>HR2611-0136 SS275 (2026-11-08) 편차 +0.055mm (목표 10.1 / 실측 10.155) · 인장 533.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="567.2" cy="95.5" r="3"><title>HR2611-0137 SS275 (2026-11-08) 편차 +0.078mm (목표 8 / 실측 8.078) · 인장 450.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="606.8" cy="74.0" r="3"><title>HR2611-0138 SS275 (2026-11-08) 편차 +0.135mm (목표 4.7 / 실측 4.835) · 인장 499.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="526.9" cy="99.2" r="3"><title>HR2611-0140 SS275 (2026-11-08) 편차 +0.020mm (목표 6.2 / 실측 6.22) · 인장 427.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="474.1" cy="77.8" r="3"><title>HR2611-0141 SS275 (2026-11-08) 편차 -0.056mm (목표 6.4 / 실측 6.344) · 인장 531.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="431.0" cy="85.3" r="3"><title>HR2611-0147 SS275 (2026-11-09) 편차 -0.118mm (목표 9 / 실측 8.882) · 인장 453.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="562.3" cy="78.8" r="3"><title>HR2611-0160 SS275 (2026-11-09) 편차 +0.071mm (목표 2.4 / 실측 2.471) · 인장 434.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="415.0" cy="81.2" r="3"><title>HR2611-0171 SS275 (2026-11-10) 편차 -0.141mm (목표 2.3 / 실측 2.159) · 인장 469.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="546.4" cy="76.1" r="3"><title>HR2611-0176 SS275 (2026-11-10) 편차 +0.048mm (목표 7.8 / 실측 7.848) · 인장 461.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="395.5" cy="88.7" r="3"><title>HR2611-0177 SS275 (2026-11-10) 편차 -0.169mm (목표 10.9 / 실측 10.731) · 인장 505.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="499.1" cy="101.2" r="3"><title>HR2611-0178 SS275 (2026-11-10) 편차 -0.020mm (목표 4.8 / 실측 4.78) · 인장 456.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="500.5" cy="79.8" r="3"><title>HR2611-0179 SS275 (2026-11-10) 편차 -0.018mm (목표 4.4 / 실측 4.382) · 인장 469.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="419.9" cy="83.6" r="3"><title>HR2611-0182 SS275 (2026-11-11) 편차 -0.134mm (목표 5.7 / 실측 5.566) · 인장 463.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="622.1" cy="74.7" r="3"><title>HR2611-0184 SS275 (2026-11-11) 편차 +0.157mm (목표 5.3 / 실측 5.457) · 인장 521.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="577.6" cy="87.3" r="3"><title>HR2611-0185 SS275 (2026-11-11) 편차 +0.093mm (목표 2 / 실측 2.093) · 인장 448.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="562.3" cy="82.2" r="3"><title>HR2611-0190 SS275 (2026-11-11) 편차 +0.071mm (목표 4.7 / 실측 4.771) · 인장 447.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="578.3" cy="98.5" r="3"><title>HR2611-0194 SS275 (2026-11-11) 편차 +0.094mm (목표 10 / 실측 10.094) · 인장 504.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="538.7" cy="77.1" r="3"><title>HR2611-0195 SS275 (2026-11-11) 편차 +0.037mm (목표 11.4 / 실측 11.437) · 인장 467.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="562.3" cy="80.8" r="3"><title>HR2611-0198 SS275 (2026-11-11) 편차 +0.071mm (목표 10.3 / 실측 10.371) · 인장 494.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="533.9" cy="84.6" r="3"><title>HR2611-0201 SS275 (2026-11-12) 편차 +0.030mm (목표 11.1 / 실측 11.13) · 인장 515.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.1" cy="79.5" r="3"><title>HR2611-0206 SS275 (2026-11-12) 편차 +0.003mm (목표 3.1 / 실측 3.103) · 인장 446.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="593.6" cy="103.3" r="3"><title>HR2611-0216 SS275 (2026-11-12) 편차 +0.116mm (목표 8.6 / 실측 8.716) · 인장 516.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="404.6" cy="73.0" r="3"><title>HR2611-0219 SS275 (2026-11-13) 편차 -0.156mm (목표 11.4 / 실측 11.244) · 인장 453.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="542.9" cy="98.2" r="3"><title>HR2611-0221 SS275 (2026-11-13) 편차 +0.043mm (목표 6.3 / 실측 6.343) · 인장 445.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="559.6" cy="89.3" r="3"><title>HR2611-0223 SS275 (2026-11-13) 편차 +0.067mm (목표 4.4 / 실측 4.467) · 인장 427.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="629.8" cy="80.5" r="3"><title>HR2611-0225 SS275 (2026-11-13) 편차 +0.168mm (목표 11.5 / 실측 11.668) · 인장 470.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="600.6" cy="84.2" r="3"><title>HR2611-0228 SS275 (2026-11-13) 편차 +0.126mm (목표 6.7 / 실측 6.826) · 인장 492.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="422.0" cy="100.6" r="3"><title>HR2611-0232 SS275 (2026-11-13) 편차 -0.131mm (목표 2.3 / 실측 2.169) · 인장 528.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="572.8" cy="86.6" r="3"><title>HR2611-0239 SS275 (2026-11-14) 편차 +0.086mm (목표 5.1 / 실측 5.186) · 인장 441.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="586.0" cy="99.2" r="3"><title>HR2611-0240 SS275 (2026-11-14) 편차 +0.105mm (목표 3.5 / 실측 3.605) · 인장 438.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="437.9" cy="94.1" r="3"><title>HR2611-0245 SS275 (2026-11-14) 편차 -0.108mm (목표 5.9 / 실측 5.792) · 인장 443.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="601.3" cy="72.7" r="3"><title>HR2611-0246 SS275 (2026-11-14) 편차 +0.127mm (목표 7.8 / 실측 7.927) · 인장 479MPa · 판정 합격</title></circle>
+<circle class="pt" cx="533.8" cy="85.3" r="3"><title>HR2611-0247 SS275 (2026-11-14) 편차 +0.030mm (목표 4.4 / 실측 4.43) · 인장 473.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="560.3" cy="89.0" r="3"><title>HR2611-0250 SS275 (2026-11-14) 편차 +0.068mm (목표 7.1 / 실측 7.168) · 인장 508.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.1" cy="101.6" r="3"><title>HR2611-0251 SS275 (2026-11-14) 편차 +0.003mm (목표 6.5 / 실측 6.503) · 인장 480.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="556.1" cy="80.2" r="3"><title>HR2611-0252 SS275 (2026-11-14) 편차 +0.062mm (목표 9.7 / 실측 9.762) · 인장 426.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="521.3" cy="92.7" r="3"><title>HR2611-0253 SS275 (2026-11-15) 편차 +0.012mm (목표 5.1 / 실측 5.112) · 인장 507.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="629.8" cy="105.3" r="3"><title>HR2611-0254 SS275 (2026-11-15) 편차 +0.168mm (목표 10.7 / 실측 10.868) · 인장 452.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="532.5" cy="83.9" r="3"><title>HR2611-0255 SS275 (2026-11-15) 편차 +0.028mm (목표 8.4 / 실측 8.428) · 인장 439.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="528.3" cy="96.5" r="3"><title>HR2611-0256 SS275 (2026-11-15) 편차 +0.022mm (목표 6.3 / 실측 6.322) · 인장 473.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="581.1" cy="100.2" r="3"><title>HR2611-0259 SS275 (2026-11-15) 편차 +0.098mm (목표 10.5 / 실측 10.598) · 인장 532.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="485.9" cy="82.5" r="3"><title>HR2611-0263 SS275 (2026-11-15) 편차 -0.039mm (목표 8.1 / 실측 8.061) · 인장 502.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="409.4" cy="77.4" r="3"><title>HR2611-0268 SS275 (2026-11-15) 편차 -0.149mm (목표 10 / 실측 9.851) · 인장 488.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="469.2" cy="90.0" r="3"><title>HR2611-0269 SS275 (2026-11-15) 편차 -0.063mm (목표 7.7 / 실측 7.637) · 인장 467.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="447.0" cy="81.2" r="3"><title>HR2611-0271 SS275 (2026-11-16) 편차 -0.095mm (목표 4.7 / 실측 4.605) · 인장 514.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="531.1" cy="97.5" r="3"><title>HR2611-0275 SS275 (2026-11-16) 편차 +0.026mm (목표 4.8 / 실측 4.826) · 인장 476.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="551.2" cy="105.0" r="3"><title>HR2611-0281 SS275 (2026-11-16) 편차 +0.055mm (목표 2.8 / 실측 2.855) · 인장 517.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="587.4" cy="96.1" r="3"><title>HR2611-0283 SS275 (2026-11-16) 편차 +0.107mm (목표 5.2 / 실측 5.307) · 인장 463.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.1" cy="99.9" r="3"><title>HR2611-0286 SS275 (2026-11-16) 편차 +0.003mm (목표 8.8 / 실측 8.803) · 인장 510.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="506.7" cy="78.5" r="3"><title>HR2611-0287 SS275 (2026-11-16) 편차 -0.009mm (목표 6.5 / 실측 6.491) · 인장 521.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="547.7" cy="103.6" r="3"><title>HR2611-0289 SS275 (2026-11-17) 편차 +0.050mm (목표 11.8 / 실측 11.85) · 인장 426.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="513.7" cy="73.4" r="3"><title>HR2611-0292 SS275 (2026-11-17) 편차 +0.001mm (목표 2 / 실측 2.001) · 인장 514.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="526.2" cy="89.7" r="3"><title>HR2611-0296 SS275 (2026-11-17) 편차 +0.019mm (목표 4.8 / 실측 4.819) · 인장 474.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="472.7" cy="80.8" r="3"><title>HR2611-0298 SS275 (2026-11-17) 편차 -0.058mm (목표 8.2 / 실측 8.142) · 인장 484.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="504.7" cy="93.4" r="3"><title>HR2611-0299 SS275 (2026-11-17) 편차 -0.012mm (목표 5.3 / 실측 5.288) · 인장 510.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="540.8" cy="75.7" r="3"><title>HR2611-0303 SS275 (2026-11-17) 편차 +0.040mm (목표 9.8 / 실측 9.84) · 인장 425.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="591.5" cy="100.9" r="3"><title>HR2611-0305 SS275 (2026-11-17) 편차 +0.113mm (목표 6.5 / 실측 6.613) · 인장 426.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="497.0" cy="79.5" r="3"><title>HR2611-0306 SS275 (2026-11-17) 편차 -0.023mm (목표 6.6 / 실측 6.577) · 인장 433.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="449.8" cy="87.0" r="3"><title>HR2611-0312 SS275 (2026-11-18) 편차 -0.091mm (목표 10.9 / 실측 10.809) · 인장 457.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="509.5" cy="103.3" r="3"><title>HR2611-0316 SS275 (2026-11-18) 편차 -0.005mm (목표 8.6 / 실측 8.595) · 인장 461.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="567.9" cy="73.0" r="3"><title>HR2611-0319 SS275 (2026-11-18) 편차 +0.079mm (목표 5.6 / 실측 5.679) · 인장 515.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="514.4" cy="76.8" r="3"><title>HR2611-0322 SS275 (2026-11-18) 편차 +0.002mm (목표 10.1 / 실측 10.102) · 인장 532.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="497.0" cy="101.9" r="3"><title>HR2611-0324 SS275 (2026-11-18) 편차 -0.023mm (목표 7.2 / 실측 7.177) · 인장 436.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="500.5" cy="100.6" r="3"><title>HR2611-0332 SS275 (2026-11-19) 편차 -0.018mm (목표 7.4 / 실측 7.382) · 인장 437.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="570.0" cy="79.1" r="3"><title>HR2611-0333 SS275 (2026-11-19) 편차 +0.082mm (목표 8.5 / 실측 8.582) · 인장 474.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="570.7" cy="82.9" r="3"><title>HR2611-0336 SS275 (2026-11-19) 편차 +0.083mm (목표 5.1 / 실측 5.183) · 인장 487.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="463.7" cy="89.0" r="3"><title>HR2611-0350 SS275 (2026-11-20) 편차 -0.071mm (목표 9.7 / 실측 9.629) · 인장 431.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="380.3" cy="101.6" r="3"><title>HR2611-0351 SS275 (2026-11-20) 편차 -0.191mm (목표 5.4 / 실측 5.209) · 인장 447.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="476.2" cy="105.3" r="3"><title>HR2611-0354 SS275 (2026-11-20) 편차 -0.053mm (목표 5.7 / 실측 5.647) · 인장 449MPa · 판정 합격</title></circle>
+<circle class="pt" cx="567.2" cy="83.9" r="3"><title>HR2611-0355 SS275 (2026-11-20) 편차 +0.078mm (목표 6.4 / 실측 6.478) · 인장 481.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="510.2" cy="96.5" r="3"><title>HR2611-0356 SS275 (2026-11-20) 편차 -0.004mm (목표 7.6 / 실측 7.596) · 인장 488.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="418.5" cy="87.6" r="3"><title>HR2611-0358 SS275 (2026-11-20) 편차 -0.136mm (목표 7.9 / 실측 7.764) · 인장 440.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="587.4" cy="78.8" r="3"><title>HR2611-0360 SS275 (2026-11-20) 편차 +0.107mm (목표 5.1 / 실측 5.207) · 인장 517.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="396.9" cy="104.0" r="3"><title>HR2611-0362 SS275 (2026-11-21) 편차 -0.167mm (목표 2.2 / 실측 2.033) · 인장 529.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="430.3" cy="95.1" r="3"><title>HR2611-0364 SS275 (2026-11-21) 편차 -0.119mm (목표 9.7 / 실측 9.581) · 인장 444.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="596.4" cy="81.2" r="3"><title>HR2611-0371 SS275 (2026-11-21) 편차 +0.120mm (목표 6.9 / 실측 7.02) · 인장 515.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="462.3" cy="72.3" r="3"><title>HR2611-0373 SS275 (2026-11-21) 편차 -0.073mm (목표 10.5 / 실측 10.427) · 인장 452MPa · 판정 합격</title></circle>
+<circle class="pt" cx="475.5" cy="97.5" r="3"><title>HR2611-0375 SS275 (2026-11-21) 편차 -0.054mm (목표 5.9 / 실측 5.846) · 인장 446.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="510.9" cy="92.4" r="3"><title>HR2611-0380 SS275 (2026-11-22) 편차 -0.003mm (목표 8.2 / 실측 8.197) · 인장 460.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="467.8" cy="87.3" r="3"><title>HR2611-0385 SS275 (2026-11-22) 편차 -0.065mm (목표 4.4 / 실측 4.335) · 인장 472.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="545.0" cy="99.9" r="3"><title>HR2611-0386 SS275 (2026-11-22) 편차 +0.046mm (목표 6.7 / 실측 6.746) · 인장 444.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="577.6" cy="82.2" r="3"><title>HR2611-0390 SS275 (2026-11-22) 편차 +0.093mm (목표 9.1 / 실측 9.193) · 인장 490.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="517.9" cy="98.5" r="3"><title>HR2611-0394 SS275 (2026-11-22) 편차 +0.007mm (목표 5.8 / 실측 5.807) · 인장 514.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="539.4" cy="102.3" r="3"><title>HR2611-0397 SS275 (2026-11-23) 편차 +0.038mm (목표 4.6 / 실측 4.638) · 인장 509.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="539.4" cy="93.4" r="3"><title>HR2611-0399 SS275 (2026-11-23) 편차 +0.038mm (목표 11.5 / 실측 11.538) · 인장 470.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="516.5" cy="72.0" r="3"><title>HR2611-0400 SS275 (2026-11-23) 편차 +0.005mm (목표 6.7 / 실측 6.705) · 인장 523MPa · 판정 합격</title></circle>
+<circle class="pt" cx="444.9" cy="84.6" r="3"><title>HR2611-0401 SS275 (2026-11-23) 편차 -0.098mm (목표 5.1 / 실측 5.002) · 인장 477MPa · 판정 합격</title></circle>
+<circle class="pt" cx="565.8" cy="97.2" r="3"><title>HR2611-0402 SS275 (2026-11-23) 편차 +0.076mm (목표 3.7 / 실측 3.776) · 인장 445.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="460.2" cy="75.7" r="3"><title>HR2611-0403 SS275 (2026-11-23) 편차 -0.076mm (목표 10.3 / 실측 10.224) · 인장 526.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="600.6" cy="87.0" r="3"><title>HR2611-0412 SS275 (2026-11-23) 편차 +0.126mm (목표 5.7 / 실측 5.826) · 인장 457.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="507.4" cy="78.1" r="3"><title>HR2611-0414 SS275 (2026-11-23) 편차 -0.008mm (목표 4.7 / 실측 4.692) · 인장 493MPa · 판정 합격</title></circle>
+<circle class="pt today" cx="435.2" cy="73.0" r="4.5"><title>HR2611-0419 SS275 (2026-11-24) 편차 -0.112mm (목표 10.4 / 실측 10.288) · 인장 446.9MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="400.4" cy="101.9" r="4.5"><title>HR2611-0424 SS275 (2026-11-24) 편차 -0.162mm (목표 6.8 / 실측 6.638) · 인장 480.6MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="499.1" cy="93.1" r="4.5"><title>HR2611-0426 SS275 (2026-11-24) 편차 -0.020mm (목표 11.3 / 실측 11.28) · 인장 531.3MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="518.6" cy="105.7" r="4.5"><title>HR2611-0427 SS275 (2026-11-24) 편차 +0.008mm (목표 3 / 실측 3.008) · 인장 524.4MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="467.1" cy="96.8" r="4.5"><title>HR2611-0429 SS275 (2026-11-24) 편차 -0.066mm (목표 6.5 / 실측 6.434) · 인장 523MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="460.2" cy="75.4" r="4.5"><title>HR2611-0430 SS275 (2026-11-24) 편차 -0.076mm (목표 4.9 / 실측 4.824) · 인장 505.2MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt odd" cx="770.1" cy="76.8" r="4.5"><title>HR2611-0422 SS275 (2026-11-24) 편차 +0.370mm (목표 7.5 / 실측 7.87) · 인장 514.4MPa · 판정 합격 · ⚠ 판정과 규격 불일치</title></circle>
+<circle class="pt fail" cx="318.4" cy="89.0" r="4.5"><title>HR2611-0050 SS275 (2026-11-03) 편차 -0.280mm (목표 7.7 / 실측 7.42) · 인장 532MPa · 판정 불합격 · 불합격</title></circle>
+<circle class="pt fail" cx="316.3" cy="78.1" r="4.5"><title>HR2611-0114 SS275 (2026-11-07) 편차 -0.283mm (목표 9.3 / 실측 9.017) · 인장 493.3MPa · 판정 불합격 · 불합격</title></circle>
+<circle class="pt fail" cx="687.4" cy="74.0" r="4.5"><title>HR2611-0238 SS275 (2026-11-14) 편차 +0.251mm (목표 5.7 / 실측 5.951) · 인장 503.9MPa · 판정 불합격 · 불합격</title></circle>
+</g>
+<g data-k="강종|SM355" data-v="99">
+<rect class="band" x="339.2" y="122" width="347.5" height="42"><title>SM355 두께 공차 ±0.25mm</title></rect>
+<text class="rowlabel" x="86" y="147.0" text-anchor="end">SM355</text>
+<text class="side" x="1076" y="147.0" text-anchor="end" data-k="불합격|SM355" data-v="1">99개 · 불합격 1 · 공차 ±0.25</text>
+<circle class="pt" cx="413.6" cy="151.2" r="3"><title>HR2611-0002 SM355 (2026-11-01) 편차 -0.143mm (목표 10.7 / 실측 10.557) · 인장 575.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="551.2" cy="142.3" r="3"><title>HR2611-0004 SM355 (2026-11-01) 편차 +0.055mm (목표 8.4 / 실측 8.455) · 인장 553.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="537.3" cy="154.9" r="3"><title>HR2611-0005 SM355 (2026-11-01) 편차 +0.035mm (목표 2.5 / 실측 2.535) · 인장 518.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="586.7" cy="133.5" r="3"><title>HR2611-0006 SM355 (2026-11-01) 편차 +0.106mm (목표 11.2 / 실측 11.306) · 인장 567MPa · 판정 합격</title></circle>
+<circle class="pt" cx="599.9" cy="146.1" r="3"><title>HR2611-0007 SM355 (2026-11-01) 편차 +0.125mm (목표 4.8 / 실측 4.925) · 인장 599.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="449.1" cy="132.1" r="3"><title>HR2611-0014 SM355 (2026-11-01) 편차 -0.092mm (목표 2.1 / 실측 2.008) · 인장 546.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="553.3" cy="144.7" r="3"><title>HR2611-0015 SM355 (2026-11-01) 편차 +0.058mm (목표 2.3 / 실측 2.358) · 인장 523.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="548.4" cy="135.9" r="3"><title>HR2611-0017 SM355 (2026-11-01) 편차 +0.051mm (목표 6 / 실측 6.051) · 인장 539.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="502.6" cy="127.0" r="3"><title>HR2611-0019 SM355 (2026-11-02) 편차 -0.015mm (목표 10.2 / 실측 10.185) · 인장 574.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="449.1" cy="139.6" r="3"><title>HR2611-0020 SM355 (2026-11-02) 편차 -0.092mm (목표 10 / 실측 9.908) · 인장 519.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="513.0" cy="152.2" r="3"><title>HR2611-0021 SM355 (2026-11-02) 편차 +0.000mm (목표 8.6 / 실측 8.6) · 인장 610.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="492.2" cy="143.3" r="3"><title>HR2611-0023 SM355 (2026-11-02) 편차 -0.030mm (목표 9.7 / 실측 9.67) · 인장 556.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="470.6" cy="129.4" r="3"><title>HR2611-0030 SM355 (2026-11-02) 편차 -0.061mm (목표 10.1 / 실측 10.039) · 인장 576.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="469.2" cy="158.3" r="3"><title>HR2611-0035 SM355 (2026-11-02) 편차 -0.063mm (목표 6.2 / 실측 6.137) · 인장 573.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="535.2" cy="131.8" r="3"><title>HR2611-0041 SM355 (2026-11-03) 편차 +0.032mm (목표 4.3 / 실측 4.332) · 인장 527.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="503.3" cy="159.3" r="3"><title>HR2611-0054 SM355 (2026-11-03) 편차 -0.014mm (목표 6.1 / 실측 6.086) · 인장 546.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="466.4" cy="129.1" r="3"><title>HR2611-0057 SM355 (2026-11-04) 편차 -0.067mm (목표 10.5 / 실측 10.433) · 인장 509MPa · 판정 합격</title></circle>
+<circle class="pt" cx="450.4" cy="158.0" r="3"><title>HR2611-0062 SM355 (2026-11-04) 편차 -0.090mm (목표 2.7 / 실측 2.61) · 인장 613.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="485.2" cy="152.9" r="3"><title>HR2611-0067 SM355 (2026-11-04) 편차 -0.040mm (목표 10.4 / 실측 10.36) · 인장 595.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="419.2" cy="144.0" r="3"><title>HR2611-0069 SM355 (2026-11-04) 편차 -0.135mm (목표 9.4 / 실측 9.265) · 인장 594.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="488.0" cy="151.5" r="3"><title>HR2611-0075 SM355 (2026-11-05) 편차 -0.036mm (목표 6.5 / 실측 6.464) · 인장 582.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="520.6" cy="150.1" r="3"><title>HR2611-0083 SM355 (2026-11-05) 편차 +0.011mm (목표 6.8 / 실측 6.811) · 인장 523.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="494.9" cy="145.0" r="3"><title>HR2611-0088 SM355 (2026-11-05) 편차 -0.026mm (목표 2.9 / 실측 2.874) · 인장 582MPa · 판정 합격</title></circle>
+<circle class="pt" cx="581.1" cy="127.4" r="3"><title>HR2611-0092 SM355 (2026-11-06) 편차 +0.098mm (목표 8.2 / 실측 8.298) · 인장 579.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="459.5" cy="139.9" r="3"><title>HR2611-0093 SM355 (2026-11-06) 편차 -0.077mm (목표 10.1 / 실측 10.023) · 인장 562.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="583.2" cy="143.7" r="3"><title>HR2611-0096 SM355 (2026-11-06) 편차 +0.101mm (목표 3.3 / 실측 3.401) · 인장 579MPa · 판정 합격</title></circle>
+<circle class="pt" cx="529.0" cy="138.6" r="3"><title>HR2611-0101 SM355 (2026-11-06) 편차 +0.023mm (목표 6.4 / 실측 6.423) · 인장 566.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="574.9" cy="151.2" r="3"><title>HR2611-0102 SM355 (2026-11-06) 편차 +0.089mm (목표 9.4 / 실측 9.489) · 인장 614.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="609.6" cy="129.7" r="3"><title>HR2611-0103 SM355 (2026-11-06) 편차 +0.139mm (목표 5.9 / 실측 6.039) · 인장 535MPa · 판정 합격</title></circle>
+<circle class="pt" cx="547.1" cy="158.6" r="3"><title>HR2611-0108 SM355 (2026-11-06) 편차 +0.049mm (목표 8.7 / 실측 8.749) · 인장 510.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="597.1" cy="157.3" r="3"><title>HR2611-0116 SM355 (2026-11-07) 편차 +0.121mm (목표 11.9 / 실측 12.021) · 인장 596.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="651.3" cy="148.4" r="3"><title>HR2611-0118 SM355 (2026-11-07) 편차 +0.199mm (목표 2.6 / 실측 2.799) · 인장 582.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="513.7" cy="130.8" r="3"><title>HR2611-0122 SM355 (2026-11-07) 편차 +0.001mm (목표 7.5 / 실측 7.501) · 인장 564.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="586.0" cy="138.2" r="3"><title>HR2611-0128 SM355 (2026-11-08) 편차 +0.105mm (목표 3.4 / 실측 3.505) · 인장 508.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="540.8" cy="129.4" r="3"><title>HR2611-0130 SM355 (2026-11-08) 편차 +0.040mm (목표 7.6 / 실측 7.64) · 인장 533.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="440.7" cy="154.6" r="3"><title>HR2611-0132 SM355 (2026-11-08) 편차 -0.104mm (목표 4.4 / 실측 4.296) · 인장 584.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="574.2" cy="145.7" r="3"><title>HR2611-0134 SM355 (2026-11-08) 편차 +0.088mm (목표 8.5 / 실측 8.588) · 인장 540.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="539.4" cy="140.6" r="3"><title>HR2611-0139 SM355 (2026-11-08) 편차 +0.038mm (목표 2.9 / 실측 2.938) · 인장 608.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="501.9" cy="156.9" r="3"><title>HR2611-0143 SM355 (2026-11-08) 편차 -0.016mm (목표 11 / 실측 10.984) · 인장 570.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="543.6" cy="135.5" r="3"><title>HR2611-0144 SM355 (2026-11-08) 편차 +0.044mm (목표 10.6 / 실측 10.644) · 인장 611.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="529.7" cy="126.7" r="3"><title>HR2611-0146 SM355 (2026-11-09) 편차 +0.024mm (목표 8 / 실측 8.024) · 인장 545.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="511.6" cy="130.4" r="3"><title>HR2611-0149 SM355 (2026-11-09) 편차 -0.002mm (목표 8.3 / 실측 8.298) · 인장 548.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.8" cy="129.1" r="3"><title>HR2611-0157 SM355 (2026-11-09) 편차 +0.004mm (목표 9.1 / 실측 9.104) · 인장 509.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="532.5" cy="145.4" r="3"><title>HR2611-0161 SM355 (2026-11-09) 편차 +0.028mm (목표 10.3 / 실측 10.328) · 인장 551.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="622.8" cy="126.3" r="3"><title>HR2611-0173 SM355 (2026-11-10) 편차 +0.158mm (목표 7.5 / 실측 7.658) · 인장 606.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="440.7" cy="138.9" r="3"><title>HR2611-0174 SM355 (2026-11-10) 편차 -0.104mm (목표 2.7 / 실측 2.596) · 인장 541.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="637.4" cy="151.5" r="3"><title>HR2611-0175 SM355 (2026-11-10) 편차 +0.179mm (목표 10 / 실측 10.179) · 인장 583.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="527.6" cy="150.1" r="3"><title>HR2611-0183 SM355 (2026-11-11) 편차 +0.021mm (목표 5.8 / 실측 5.821) · 인장 510.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.8" cy="153.9" r="3"><title>HR2611-0186 SM355 (2026-11-11) 편차 +0.004mm (목표 4.4 / 실측 4.404) · 인장 605.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="500.5" cy="156.3" r="3"><title>HR2611-0197 SM355 (2026-11-11) 편차 -0.018mm (목표 5.6 / 실측 5.582) · 인장 584.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="521.3" cy="147.4" r="3"><title>HR2611-0199 SM355 (2026-11-12) 편차 +0.012mm (목표 10.6 / 실측 10.612) · 인장 538.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="588.8" cy="126.0" r="3"><title>HR2611-0200 SM355 (2026-11-12) 편차 +0.109mm (목표 8.7 / 실측 8.809) · 인장 534.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="425.4" cy="129.7" r="3"><title>HR2611-0203 SM355 (2026-11-12) 편차 -0.126mm (목표 5.2 / 실측 5.074) · 인장 570.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="452.5" cy="142.3" r="3"><title>HR2611-0204 SM355 (2026-11-12) 편차 -0.087mm (목표 2.1 / 실측 2.013) · 인장 603.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="574.2" cy="128.4" r="3"><title>HR2611-0211 SM355 (2026-11-12) 편차 +0.088mm (목표 10.1 / 실측 10.188) · 인장 603.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="499.8" cy="139.6" r="3"><title>HR2611-0220 SM355 (2026-11-13) 편차 -0.019mm (목표 12 / 실측 11.981) · 인장 560.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="539.4" cy="159.7" r="3"><title>HR2611-0227 SM355 (2026-11-13) 편차 +0.038mm (목표 9.6 / 실측 9.638) · 인장 608.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="664.5" cy="129.4" r="3"><title>HR2611-0230 SM355 (2026-11-13) 편차 +0.218mm (목표 4.9 / 실측 5.118) · 인장 584.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="667.3" cy="136.9" r="3"><title>HR2611-0236 SM355 (2026-11-14) 편차 +0.222mm (목표 2.5 / 실측 2.722) · 인장 612.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="504.0" cy="131.8" r="3"><title>HR2611-0241 SM355 (2026-11-14) 편차 -0.013mm (목표 4.7 / 실측 4.687) · 인장 529.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="559.6" cy="144.4" r="3"><title>HR2611-0242 SM355 (2026-11-14) 편차 +0.067mm (목표 7.6 / 실측 7.667) · 인장 585.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="582.5" cy="151.8" r="3"><title>HR2611-0248 SM355 (2026-11-14) 편차 +0.100mm (목표 6.7 / 실측 6.8) · 인장 543.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="552.6" cy="141.6" r="3"><title>HR2611-0258 SM355 (2026-11-15) 편차 +0.057mm (목표 5.4 / 실측 5.457) · 인장 519.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="487.3" cy="127.7" r="3"><title>HR2611-0265 SM355 (2026-11-15) 편차 -0.037mm (목표 5.6 / 실측 5.563) · 인장 597.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="548.4" cy="147.8" r="3"><title>HR2611-0272 SM355 (2026-11-16) 편차 +0.051mm (목표 7.9 / 실측 7.951) · 인장 536MPa · 판정 합격</title></circle>
+<circle class="pt" cx="482.4" cy="126.3" r="3"><title>HR2611-0273 SM355 (2026-11-16) 편차 -0.044mm (목표 9.9 / 실측 9.856) · 인장 584.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="389.3" cy="130.1" r="3"><title>HR2611-0276 SM355 (2026-11-16) 편차 -0.178mm (목표 3.9 / 실측 3.722) · 인장 589.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="508.8" cy="142.7" r="3"><title>HR2611-0277 SM355 (2026-11-16) 편차 -0.006mm (목표 9.1 / 실측 9.094) · 인장 514.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="531.1" cy="141.3" r="3"><title>HR2611-0285 SM355 (2026-11-16) 편차 +0.026mm (목표 7.5 / 실측 7.526) · 인장 514.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="658.9" cy="136.2" r="3"><title>HR2611-0290 SM355 (2026-11-17) 편차 +0.210mm (목표 3.6 / 실측 3.81) · 인장 525.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="489.4" cy="148.8" r="3"><title>HR2611-0291 SM355 (2026-11-17) 편차 -0.034mm (목표 6.1 / 실측 6.066) · 인장 597.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="526.2" cy="152.5" r="3"><title>HR2611-0294 SM355 (2026-11-17) 편차 +0.019mm (목표 11.7 / 실측 11.719) · 인장 517.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="532.5" cy="131.1" r="3"><title>HR2611-0295 SM355 (2026-11-17) 편차 +0.028mm (목표 2.5 / 실측 2.528) · 인장 572.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="487.3" cy="138.6" r="3"><title>HR2611-0301 SM355 (2026-11-17) 편차 -0.037mm (목표 4.7 / 실측 4.663) · 인장 530.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="456.7" cy="153.5" r="3"><title>HR2611-0313 SM355 (2026-11-18) 편차 -0.081mm (목표 2.5 / 실측 2.419) · 인장 614.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="484.5" cy="132.1" r="3"><title>HR2611-0314 SM355 (2026-11-18) 편차 -0.041mm (목표 10.8 / 실측 10.759) · 인장 562.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="575.5" cy="144.7" r="3"><title>HR2611-0315 SM355 (2026-11-18) 편차 +0.090mm (목표 11.5 / 실측 11.59) · 인장 523.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="449.8" cy="148.4" r="3"><title>HR2611-0318 SM355 (2026-11-18) 편차 -0.091mm (목표 7.4 / 실측 7.309) · 인장 562.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="547.1" cy="159.7" r="3"><title>HR2611-0327 SM355 (2026-11-19) 편차 +0.049mm (목표 7.8 / 실측 7.849) · 인장 518MPa · 판정 합격</title></circle>
+<circle class="pt" cx="535.2" cy="158.3" r="3"><title>HR2611-0335 SM355 (2026-11-19) 편차 +0.032mm (목표 8.1 / 실측 8.132) · 인장 560.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="486.6" cy="149.5" r="3"><title>HR2611-0337 SM355 (2026-11-19) 편차 -0.038mm (목표 9.5 / 실측 9.462) · 인장 583.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.1" cy="153.2" r="3"><title>HR2611-0340 SM355 (2026-11-19) 편차 +0.003mm (목표 8 / 실측 8.003) · 인장 562.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="606.8" cy="144.4" r="3"><title>HR2611-0342 SM355 (2026-11-19) 편차 +0.135mm (목표 3.6 / 실측 3.735) · 인장 559.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="494.9" cy="151.8" r="3"><title>HR2611-0348 SM355 (2026-11-20) 편차 -0.026mm (목표 10.9 / 실측 10.874) · 인장 584.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="412.9" cy="134.2" r="3"><title>HR2611-0352 SM355 (2026-11-20) 편차 -0.144mm (목표 11.6 / 실측 11.456) · 인장 602.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="507.4" cy="129.1" r="3"><title>HR2611-0357 SM355 (2026-11-20) 편차 -0.008mm (목표 9.2 / 실측 9.192) · 인장 603.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="352.5" cy="136.5" r="3"><title>HR2611-0363 SM355 (2026-11-21) 편차 -0.231mm (목표 3.1 / 실측 2.869) · 인장 561.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="573.5" cy="140.3" r="3"><title>HR2611-0366 SM355 (2026-11-21) 편차 +0.087mm (목표 7.8 / 실측 7.887) · 인장 584.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="400.4" cy="133.8" r="3"><title>HR2611-0379 SM355 (2026-11-22) 편차 -0.162mm (목표 3.6 / 실측 3.438) · 인장 587MPa · 판정 합격</title></circle>
+<circle class="pt" cx="585.3" cy="159.0" r="3"><title>HR2611-0381 SM355 (2026-11-22) 편차 +0.104mm (목표 2.7 / 실측 2.804) · 인장 520.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="390.0" cy="139.9" r="3"><title>HR2611-0393 SM355 (2026-11-22) 편차 -0.177mm (목표 2.8 / 실측 2.623) · 인장 535.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="549.1" cy="143.7" r="3"><title>HR2611-0396 SM355 (2026-11-22) 편차 +0.052mm (목표 8.6 / 실측 8.652) · 인장 570.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="426.8" cy="154.9" r="3"><title>HR2611-0405 SM355 (2026-11-23) 편차 -0.124mm (목표 6.3 / 실측 6.176) · 인장 516.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="550.5" cy="133.5" r="3"><title>HR2611-0406 SM355 (2026-11-23) 편차 +0.054mm (목표 2.4 / 실측 2.454) · 인장 542.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="636.0" cy="149.8" r="3"><title>HR2611-0410 SM355 (2026-11-23) 편차 +0.177mm (목표 9 / 실측 9.177) · 인장 586MPa · 판정 합격</title></circle>
+<circle class="pt" cx="631.8" cy="128.4" r="3"><title>HR2611-0411 SM355 (2026-11-23) 편차 +0.171mm (목표 3 / 실측 3.171) · 인장 508.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="355.9" cy="153.5" r="3"><title>HR2611-0413 SM355 (2026-11-23) 편차 -0.226mm (목표 10.3 / 실측 10.074) · 인장 559.6MPa · 판정 합격</title></circle>
+<circle class="pt today" cx="515.8" cy="142.0" r="4.5"><title>HR2611-0431 SM355 (2026-11-24) 편차 +0.004mm (목표 8.1 / 실측 8.104) · 인장 582.9MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt fail" cx="310.8" cy="134.5" r="4.5"><title>HR2611-0325 SM355 (2026-11-19) 편차 -0.291mm (목표 8.9 / 실측 8.609) · 인장 519.3MPa · 판정 불합격 · 불합격</title></circle>
+</g>
+<g data-k="강종|DP590" data-v="72">
+<rect class="band" x="374.0" y="176" width="278.0" height="42"><title>DP590 두께 공차 ±0.2mm</title></rect>
+<text class="rowlabel" x="86" y="201.0" text-anchor="end">DP590</text>
+<text class="side" x="1076" y="201.0" text-anchor="end" data-k="불합격|DP590" data-v="0">72개 · 불합격 0 · 공차 ±0.2</text>
+<circle class="pt" cx="468.5" cy="192.6" r="3"><title>HR2611-0001 DP590 (2026-11-01) 편차 -0.064mm (목표 2.1 / 실측 2.036) · 인장 619.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="453.9" cy="203.8" r="3"><title>HR2611-0010 DP590 (2026-11-01) 편차 -0.085mm (목표 4.4 / 실측 4.315) · 인장 605.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="562.3" cy="195.0" r="3"><title>HR2611-0012 DP590 (2026-11-01) 편차 +0.071mm (목표 11.7 / 실측 11.771) · 인장 724.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="401.8" cy="211.3" r="3"><title>HR2611-0016 DP590 (2026-11-01) 편차 -0.160mm (목표 4.6 / 실측 4.44) · 인장 621.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="489.4" cy="196.0" r="3"><title>HR2611-0031 DP590 (2026-11-02) 편차 -0.034mm (목표 10.3 / 실측 10.266) · 인장 636.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="572.1" cy="187.1" r="3"><title>HR2611-0033 DP590 (2026-11-02) 편차 +0.085mm (목표 5.6 / 실측 5.685) · 인장 645.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="474.8" cy="194.6" r="3"><title>HR2611-0039 DP590 (2026-11-03) 편차 -0.055mm (목표 11 / 실측 10.945) · 인장 667.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="477.6" cy="180.7" r="3"><title>HR2611-0046 DP590 (2026-11-03) 편차 -0.051mm (목표 4.1 / 실측 4.049) · 인장 647.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="515.1" cy="209.6" r="3"><title>HR2611-0051 DP590 (2026-11-03) 편차 +0.003mm (목표 11.1 / 실측 11.103) · 인장 653.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="570.0" cy="208.2" r="3"><title>HR2611-0059 DP590 (2026-11-04) 편차 +0.082mm (목표 10.9 / 실측 10.982) · 인장 713.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="512.3" cy="186.8" r="3"><title>HR2611-0060 DP590 (2026-11-04) 편차 -0.001mm (목표 7.5 / 실측 7.499) · 인장 690.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="463.7" cy="181.7" r="3"><title>HR2611-0065 DP590 (2026-11-04) 편차 -0.071mm (목표 3.8 / 실측 3.729) · 인장 684.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="509.5" cy="210.6" r="3"><title>HR2611-0070 DP590 (2026-11-04) 편차 -0.005mm (목표 4 / 실측 3.995) · 인장 608.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="570.0" cy="192.9" r="3"><title>HR2611-0074 DP590 (2026-11-05) 편차 +0.082mm (목표 5.8 / 실측 5.882) · 인장 651.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="542.9" cy="184.1" r="3"><title>HR2611-0076 DP590 (2026-11-05) 편차 +0.043mm (목표 8.8 / 실측 8.843) · 인장 694.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="517.2" cy="209.2" r="3"><title>HR2611-0078 DP590 (2026-11-05) 편차 +0.006mm (목표 7.7 / 실측 7.706) · 인장 614.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="504.0" cy="200.4" r="3"><title>HR2611-0080 DP590 (2026-11-05) 편차 -0.013mm (목표 10.2 / 실측 10.187) · 인장 647.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="381.0" cy="188.8" r="3"><title>HR2611-0098 DP590 (2026-11-06) 편차 -0.190mm (목표 3.5 / 실측 3.31) · 인장 642.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="609.6" cy="201.4" r="3"><title>HR2611-0099 DP590 (2026-11-06) 편차 +0.139mm (목표 10.9 / 실측 11.039) · 인장 625.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="466.4" cy="182.4" r="3"><title>HR2611-0111 DP590 (2026-11-07) 편차 -0.067mm (목표 6.7 / 실측 6.633) · 인장 722.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="533.2" cy="195.0" r="3"><title>HR2611-0112 DP590 (2026-11-07) 편차 +0.029mm (목표 9.5 / 실측 9.529) · 인장 686.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="469.9" cy="207.5" r="3"><title>HR2611-0113 DP590 (2026-11-07) 편차 -0.062mm (목표 9.6 / 실측 9.538) · 인장 617.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="537.3" cy="206.2" r="3"><title>HR2611-0121 DP590 (2026-11-07) 편차 +0.035mm (목표 3.7 / 실측 3.735) · 인장 636.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="574.2" cy="197.3" r="3"><title>HR2611-0123 DP590 (2026-11-07) 편차 +0.088mm (목표 7.8 / 실측 7.888) · 인장 669.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="490.1" cy="198.4" r="3"><title>HR2611-0142 DP590 (2026-11-08) 편차 -0.033mm (목표 4.6 / 실측 4.567) · 인장 689.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="529.7" cy="202.1" r="3"><title>HR2611-0145 DP590 (2026-11-09) 편차 +0.024mm (목표 4.9 / 실측 4.924) · 인장 719.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="508.1" cy="188.2" r="3"><title>HR2611-0152 DP590 (2026-11-09) 편차 -0.007mm (목표 7.5 / 실측 7.493) · 인장 616.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="485.9" cy="212.0" r="3"><title>HR2611-0162 DP590 (2026-11-09) 편차 -0.039mm (목표 8.9 / 실측 8.861) · 인장 609.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="399.0" cy="181.7" r="3"><title>HR2611-0165 DP590 (2026-11-10) 편차 -0.164mm (목표 4.6 / 실측 4.436) · 인장 654.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="482.4" cy="194.3" r="3"><title>HR2611-0166 DP590 (2026-11-10) 편차 -0.044mm (목표 6.4 / 실측 6.356) · 인장 702.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="476.9" cy="206.9" r="3"><title>HR2611-0167 DP590 (2026-11-10) 편차 -0.052mm (목표 7.5 / 실측 7.448) · 인장 643.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="566.5" cy="211.6" r="3"><title>HR2611-0189 DP590 (2026-11-11) 편차 +0.077mm (목표 11.1 / 실측 11.177) · 인장 695.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="506.7" cy="193.9" r="3"><title>HR2611-0193 DP590 (2026-11-11) 편차 -0.009mm (목표 8 / 실측 7.991) · 인장 700.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="561.7" cy="197.7" r="3"><title>HR2611-0196 DP590 (2026-11-11) 편차 +0.070mm (목표 7.1 / 실측 7.17) · 인장 715.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="441.4" cy="208.9" r="3"><title>HR2611-0205 DP590 (2026-11-12) 편차 -0.103mm (목표 5.6 / 실측 5.497) · 인장 663MPa · 판정 합격</title></circle>
+<circle class="pt" cx="549.1" cy="200.1" r="3"><title>HR2611-0207 DP590 (2026-11-12) 편차 +0.052mm (목표 3.5 / 실측 3.552) · 인장 654.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="465.7" cy="195.0" r="3"><title>HR2611-0212 DP590 (2026-11-12) 편차 -0.068mm (목표 6.6 / 실측 6.532) · 인장 660.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="611.7" cy="209.9" r="3"><title>HR2611-0224 DP590 (2026-11-13) 편차 +0.142mm (목표 5.9 / 실측 6.042) · 인장 609MPa · 판정 합격</title></circle>
+<circle class="pt" cx="472.7" cy="187.1" r="3"><title>HR2611-0233 DP590 (2026-11-13) 편차 -0.058mm (목표 8.5 / 실측 8.442) · 인장 708.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="501.9" cy="203.5" r="3"><title>HR2611-0237 DP590 (2026-11-14) 편차 -0.016mm (목표 10.1 / 실측 10.084) · 인장 710.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="565.8" cy="184.4" r="3"><title>HR2611-0249 DP590 (2026-11-14) 편차 +0.076mm (목표 11.7 / 실측 11.776) · 인장 702.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="513.7" cy="183.1" r="3"><title>HR2611-0257 DP590 (2026-11-15) 편차 +0.001mm (목표 10.5 / 실측 10.501) · 인장 719.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="587.4" cy="199.4" r="3"><title>HR2611-0261 DP590 (2026-11-15) 편차 +0.107mm (목표 7.6 / 실측 7.707) · 인장 662.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="524.8" cy="210.6" r="3"><title>HR2611-0270 DP590 (2026-11-15) 편차 +0.017mm (목표 4.9 / 실측 4.917) · 인장 698.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="577.6" cy="187.8" r="3"><title>HR2611-0279 DP590 (2026-11-16) 편차 +0.093mm (목표 4.2 / 실측 4.293) · 인장 649.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="483.1" cy="182.7" r="3"><title>HR2611-0284 DP590 (2026-11-16) 편차 -0.043mm (목표 5.8 / 실측 5.757) · 인장 676.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="461.6" cy="193.9" r="3"><title>HR2611-0293 DP590 (2026-11-17) 편차 -0.074mm (목표 3.7 / 실측 3.626) · 인장 635.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="476.9" cy="180.0" r="3"><title>HR2611-0300 DP590 (2026-11-17) 편차 -0.052mm (목표 2 / 실측 1.948) · 인장 615.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="549.1" cy="196.3" r="3"><title>HR2611-0304 DP590 (2026-11-17) 편차 +0.052mm (목표 6.5 / 실측 6.552) · 인장 657.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="447.0" cy="191.2" r="3"><title>HR2611-0309 DP590 (2026-11-18) 편차 -0.095mm (목표 3.6 / 실측 3.505) · 인장 671.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="548.4" cy="206.2" r="3"><title>HR2611-0321 DP590 (2026-11-18) 편차 +0.051mm (목표 7.4 / 실측 7.451) · 인장 610.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="556.1" cy="201.1" r="3"><title>HR2611-0326 DP590 (2026-11-19) 편차 +0.062mm (목표 11.4 / 실측 11.462) · 인장 611MPa · 판정 합격</title></circle>
+<circle class="pt" cx="461.6" cy="196.0" r="3"><title>HR2611-0331 DP590 (2026-11-19) 편차 -0.074mm (목표 7.9 / 실측 7.826) · 인장 655.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="456.0" cy="182.0" r="3"><title>HR2611-0338 DP590 (2026-11-19) 편차 -0.082mm (목표 8.9 / 실측 8.818) · 인장 679.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="551.9" cy="194.6" r="3"><title>HR2611-0339 DP590 (2026-11-19) 편차 +0.056mm (목표 7.6 / 실측 7.656) · 인장 668.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="583.2" cy="210.9" r="3"><title>HR2611-0343 DP590 (2026-11-20) 편차 +0.101mm (목표 2.5 / 실측 2.601) · 인장 608.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="540.8" cy="189.5" r="3"><title>HR2611-0344 DP590 (2026-11-20) 편차 +0.040mm (목표 9 / 실측 9.04) · 인장 692.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="485.9" cy="202.1" r="3"><title>HR2611-0345 DP590 (2026-11-20) 편차 -0.039mm (목표 4.4 / 실측 4.361) · 인장 607.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="505.4" cy="193.3" r="3"><title>HR2611-0347 DP590 (2026-11-20) 편차 -0.011mm (목표 6.2 / 실측 6.189) · 인장 618.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="562.3" cy="184.4" r="3"><title>HR2611-0349 DP590 (2026-11-20) 편차 +0.071mm (목표 6.1 / 실측 6.171) · 인장 628.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="414.3" cy="181.7" r="3"><title>HR2611-0365 DP590 (2026-11-21) 편차 -0.142mm (목표 11.1 / 실측 10.958) · 인장 709.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="520.6" cy="185.4" r="3"><title>HR2611-0368 DP590 (2026-11-21) 편차 +0.011mm (목표 9.7 / 실측 9.711) · 인장 638.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="488.0" cy="210.6" r="3"><title>HR2611-0370 DP590 (2026-11-21) 편차 -0.036mm (목표 7.3 / 실측 7.264) · 인장 612.6MPa · 판정 합격</title></circle>
+<circle class="pt" cx="478.3" cy="186.5" r="3"><title>HR2611-0387 DP590 (2026-11-22) 편차 -0.050mm (목표 7.7 / 실측 7.65) · 인장 606.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="576.2" cy="199.0" r="3"><title>HR2611-0388 DP590 (2026-11-22) 편차 +0.091mm (목표 5.1 / 실측 5.191) · 인장 704.4MPa · 판정 합격</title></circle>
+<circle class="pt" cx="502.6" cy="202.8" r="3"><title>HR2611-0391 DP590 (2026-11-22) 편차 -0.015mm (목표 6.9 / 실측 6.885) · 인장 627MPa · 판정 합격</title></circle>
+<circle class="pt" cx="536.6" cy="181.4" r="3"><title>HR2611-0392 DP590 (2026-11-22) 편차 +0.034mm (목표 8.9 / 실측 8.934) · 인장 618.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="486.6" cy="188.8" r="3"><title>HR2611-0398 DP590 (2026-11-23) 편차 -0.038mm (목표 5.1 / 실측 5.062) · 인장 678.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="549.1" cy="191.2" r="3"><title>HR2611-0409 DP590 (2026-11-23) 편차 +0.052mm (목표 4.8 / 실측 4.852) · 인장 707.5MPa · 판정 합격</title></circle>
+<circle class="pt today" cx="525.5" cy="189.9" r="4.5"><title>HR2611-0417 DP590 (2026-11-24) 편차 +0.018mm (목표 10.1 / 실측 10.118) · 인장 634.1MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="474.8" cy="206.2" r="4.5"><title>HR2611-0421 DP590 (2026-11-24) 편차 -0.055mm (목표 9.2 / 실측 9.145) · 인장 716.9MPa · 판정 합격 · 기준일 생산</title></circle>
+<circle class="pt today" cx="586.7" cy="192.2" r="4.5"><title>HR2611-0428 DP590 (2026-11-24) 편차 +0.106mm (목표 8.9 / 실측 9.006) · 인장 661.9MPa · 판정 합격 · 기준일 생산</title></circle>
+</g>
+<g data-k="강종|API-X65" data-v="26">
+<rect class="band" x="304.5" y="230" width="417.0" height="42"><title>API-X65 두께 공차 ±0.3mm</title></rect>
+<text class="rowlabel" x="86" y="255.0" text-anchor="end">API-X65</text>
+<text class="side" x="1076" y="255.0" text-anchor="end" data-k="불합격|API-X65" data-v="1">26개 · 불합격 1 · 공차 ±0.3</text>
+<circle class="pt" cx="501.2" cy="236.4" r="3"><title>HR2611-0011 API-X65 (2026-11-01) 편차 -0.017mm (목표 9.8 / 실측 9.783) · 인장 622.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="334.4" cy="256.4" r="3"><title>HR2611-0018 API-X65 (2026-11-01) 편차 -0.257mm (목표 5.2 / 실측 4.943) · 인장 688.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="547.1" cy="258.8" r="3"><title>HR2611-0029 API-X65 (2026-11-02) 편차 +0.049mm (목표 10.1 / 실측 10.149) · 인장 674.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="495.6" cy="262.6" r="3"><title>HR2611-0032 API-X65 (2026-11-02) 편차 -0.025mm (목표 7 / 실측 6.975) · 인장 675.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="529.0" cy="258.5" r="3"><title>HR2611-0056 API-X65 (2026-11-04) 편차 +0.023mm (목표 8.8 / 실측 8.823) · 인장 710.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="340.6" cy="239.4" r="3"><title>HR2611-0068 API-X65 (2026-11-04) 편차 -0.248mm (목표 3.9 / 실측 3.652) · 인장 550.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="421.3" cy="245.6" r="3"><title>HR2611-0082 API-X65 (2026-11-05) 편차 -0.132mm (목표 11.2 / 실측 11.068) · 인장 674.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="377.5" cy="256.8" r="3"><title>HR2611-0091 API-X65 (2026-11-06) 편차 -0.195mm (목표 4.2 / 실측 4.005) · 인장 708.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="615.2" cy="239.1" r="3"><title>HR2611-0095 API-X65 (2026-11-06) 편차 +0.147mm (목표 3.6 / 실측 3.747) · 인장 580.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="528.3" cy="245.2" r="3"><title>HR2611-0109 API-X65 (2026-11-07) 편차 +0.022mm (목표 7.8 / 실측 7.822) · 인장 717.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="566.5" cy="258.8" r="3"><title>HR2611-0129 API-X65 (2026-11-08) 편차 +0.077mm (목표 4.3 / 실측 4.377) · 인장 696.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="575.6" cy="257.1" r="3"><title>HR2611-0164 API-X65 (2026-11-10) 편차 +0.090mm (목표 2.9 / 실측 2.99) · 인장 672MPa · 판정 합격</title></circle>
+<circle class="pt" cx="405.3" cy="267.0" r="3"><title>HR2611-0181 API-X65 (2026-11-11) 편차 -0.155mm (목표 8.2 / 실측 8.045) · 인장 743.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="424.0" cy="266.6" r="3"><title>HR2611-0208 API-X65 (2026-11-12) 편차 -0.128mm (목표 6.7 / 실측 6.572) · 인장 667.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="567.2" cy="245.2" r="3"><title>HR2611-0209 API-X65 (2026-11-12) 편차 +0.078mm (목표 2.3 / 실측 2.378) · 인장 556.3MPa · 판정 합격</title></circle>
+<circle class="pt" cx="483.1" cy="255.1" r="3"><title>HR2611-0226 API-X65 (2026-11-13) 편차 -0.043mm (목표 5.5 / 실측 5.457) · 인장 717.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="478.9" cy="243.5" r="3"><title>HR2611-0244 API-X65 (2026-11-14) 편차 -0.049mm (목표 6.9 / 실측 6.851) · 인장 720MPa · 판정 합격</title></circle>
+<circle class="pt" cx="607.5" cy="266.0" r="3"><title>HR2611-0262 API-X65 (2026-11-15) 편차 +0.136mm (목표 6.2 / 실측 6.336) · 인장 701.9MPa · 판정 합격</title></circle>
+<circle class="pt" cx="501.9" cy="266.6" r="3"><title>HR2611-0308 API-X65 (2026-11-18) 편차 -0.016mm (목표 6.7 / 실측 6.684) · 인장 731.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="477.6" cy="237.4" r="3"><title>HR2611-0330 API-X65 (2026-11-19) 편차 -0.051mm (목표 4.2 / 실측 4.149) · 인장 582.7MPa · 판정 합격</title></circle>
+<circle class="pt" cx="581.8" cy="234.7" r="3"><title>HR2611-0346 API-X65 (2026-11-20) 편차 +0.099mm (목표 5.6 / 실측 5.699) · 인장 655.1MPa · 판정 합격</title></circle>
+<circle class="pt" cx="579.7" cy="255.8" r="3"><title>HR2611-0372 API-X65 (2026-11-21) 편차 +0.096mm (목표 2.3 / 실측 2.396) · 인장 610.8MPa · 판정 합격</title></circle>
+<circle class="pt" cx="584.6" cy="258.1" r="3"><title>HR2611-0383 API-X65 (2026-11-22) 편차 +0.103mm (목표 9.2 / 실측 9.303) · 인장 603.5MPa · 판정 합격</title></circle>
+<circle class="pt" cx="615.9" cy="236.7" r="3"><title>HR2611-0384 API-X65 (2026-11-22) 편차 +0.148mm (목표 11.3 / 실측 11.448) · 인장 673.2MPa · 판정 합격</title></circle>
+<circle class="pt" cx="583.2" cy="250.3" r="3"><title>HR2611-0404 API-X65 (2026-11-23) 편차 +0.101mm (목표 2.3 / 실측 2.401) · 인장 734.7MPa · 판정 합격</title></circle>
+<circle class="pt fail" cx="301.7" cy="251.0" r="4.5"><title>HR2611-0150 API-X65 (2026-11-09) 편차 -0.304mm (목표 3.1 / 실측 2.796) · 인장 722.6MPa · 판정 불합격 · 불합격</title></circle>
+</g>
+</svg></section>
 
 <section class="panel" id="issues">
 <h2>⚠ 데이터 확인 필요 9건</h2>

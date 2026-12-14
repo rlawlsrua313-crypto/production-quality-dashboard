@@ -23,4 +23,4 @@
 - 실행: `python 도구/make_dashboard.py 2026-11-24` → `docs/index.html`
 - 출력 HTML은 **파일 하나**, 외부 링크(CDN·웹폰트·외부 이미지) 없이 브라우저만으로 열려야 한다.
 - 차트는 인라인 SVG(또는 base64 이미지)로 넣는다.
-- 환경: Windows, Python 3.11, pandas 3.x, openpyxl 3.1 (확인됨 2026-12-14).
+- 환경: Windows, Python 3.13(`python` 명령), pandas 3.1, openpyxl 3.1 (확인됨 2026-12-14).

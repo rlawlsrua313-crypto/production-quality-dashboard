@@ -65,8 +65,9 @@ def pct(numer, denom):
 
 
 # ---------------------------------------------------------------- 집계
-def aggregate(day: str):
-    prod, qual, spec, defect, std = read_inputs()
+def aggregate(day: str, inputs=None):
+    """기준일 하루 집계. inputs 를 주면 엑셀을 다시 읽지 않는다(일별 추이용)."""
+    prod, qual, spec, defect, std = inputs if inputs is not None else read_inputs()
 
     prod = prod.copy()
     prod["_행"] = prod.index + 2  # 엑셀 행 번호(머리글 1행)
@@ -240,7 +241,52 @@ def aggregate(day: str):
         "이탈": breaches,
         "데이터확인필요": issues,
         "생성일": date.today().isoformat(),
+        # 누계 그래프용 정상 행 (합계에 들어간 것만)
+        "_생산행": ok[["로트번호", "라인", "교대조", "근무", "_계획", "_생산"]].assign(일자=day),
+        "_검사행": inspected.assign(일자=day),
+        "_불량행": ok_f[["로트번호", "라인", "불량유형", "조치", "_중량"]].assign(일자=day),
     }
+
+
+def aggregate_month(day: str):
+    """11-01 ~ 기준일 각 날짜를 aggregate 와 같은 규칙으로 집계해 일별 추이·누계를 만든다."""
+    inputs = read_inputs()
+    res = aggregate(day, inputs)
+    days = sorted(d for d in day_str(inputs[0]["일자"]).dropna().unique() if d <= day)
+    trend, excl, prod_rows, insp_rows, def_rows = {}, {}, [], [], []
+    for dd in days:
+        r = res if dd == day else aggregate(dd, inputs)
+        trend[dd] = r["라인별"]
+        excl[dd] = r["전체"]["제외행수"]
+        prod_rows.append(r["_생산행"])
+        insp_rows.append(r["_검사행"])
+        def_rows.append(r["_불량행"])
+    p = pd.concat(prod_rows, ignore_index=True)
+    q = pd.concat(insp_rows, ignore_index=True)
+    f = pd.concat(def_rows, ignore_index=True)
+
+    # 불량유형 × 조치 (중량 합)
+    defect_type = (f.groupby(["불량유형", "조치"])["_중량"].sum().unstack(fill_value=0.0))
+    defect_type = defect_type.loc[defect_type.sum(axis=1).sort_values(ascending=False).index]
+
+    # 교대조 × 근무
+    shift = p.groupby(["교대조", "근무"]).agg(로트수=("로트번호", "size"), 계획량=("_계획", "sum"),
+                                          생산량=("_생산", "sum")).reset_index()
+    shift["달성률"] = shift["생산량"] / shift["계획량"] * 100
+    shift["기준일포함"] = shift.apply(
+        lambda s: bool(((p["일자"] == day) & (p["교대조"] == s["교대조"]) & (p["근무"] == s["근무"])).any()), axis=1)
+
+    # 강종별 두께 편차
+    q = q.copy()
+    q["편차"] = q["_실측"] - q["_목표"]
+    q["불일치"] = (q["판정"] == "합격") != q["_규격합격"].astype(bool)
+
+    res["월"] = {
+        "시작일": days[0], "날짜": days, "추이": trend, "제외행": excl,
+        "불량유형": defect_type, "교대조": shift, "검사": q, "불량건수": len(f),
+        "불량건수_기준일": int((f["일자"] == day).sum()),
+    }
+    return res
 
 
 # ---------------------------------------------------------------- 출력(2단계: 콘솔)
@@ -335,6 +381,257 @@ def bar_chart(title, rows, ref_name, ref_value, unit, breach_lines, step):
     return "\n".join(out)
 
 
+def nice_ticks(lo, hi, n=5):
+    """lo~hi 를 덮는 깔끔한 눈금 (시작, 끝, 간격)."""
+    if hi <= lo:
+        hi = lo + 1
+    raw = (hi - lo) / n
+    mag = 10 ** math.floor(math.log10(raw))
+    step = next(s * mag for s in (1, 2, 2.5, 5, 10) if s * mag >= raw)
+    return math.floor(lo / step) * step, math.ceil(hi / step) * step, step
+
+
+def tick_label(v, step):
+    return f"{v:,.0f}" if step >= 1 else f"{v:,.{max(1, -math.floor(math.log10(step)))}f}"
+
+
+def line_chart(metric, unit, days, series, base_day, excl, ref=None, ref_name="", zero=True):
+    """일별 꺾은선. series = {라인: [값...]} (날짜 순). 축 하나, 기준선 점선, 기준일 세로선."""
+    W, L, R, T, B = 1080, 64, 96, 26, 30
+    H = 210
+    vals = [v for vs in series.values() for v in vs if v is not None]
+    lo = 0 if zero else min(vals + ([ref] if ref is not None else []))
+    hi = max(vals + ([ref] if ref is not None else []))
+    pad = (hi - lo) * 0.08 or 1
+    lo, hi, step = nice_ticks(lo if zero else lo - pad, hi + pad)
+    pw, ph = W - L - R, H - T - B
+    x = lambda i: L + pw * i / max(1, len(days) - 1)  # noqa: E731
+    y = lambda v: T + ph * (1 - (v - lo) / (hi - lo))  # noqa: E731
+    out = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="일별 {esc(metric)}">']
+    t = lo
+    while t <= hi + step / 1000:
+        out.append(f'<line class="grid" x1="{L}" y1="{y(t):.1f}" x2="{W - R}" y2="{y(t):.1f}"/>')
+        out.append(f'<text class="tick" x="{L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">{tick_label(t, step)}</text>')
+        t += step
+    for i, dd in enumerate(days):
+        out.append(f'<text class="tick" x="{x(i):.1f}" y="{H - 10}" text-anchor="middle">{int(dd[8:])}</text>')
+        if excl.get(dd):
+            out.append(f'<text class="excl" x="{x(i):.1f}" y="{T - 10}" text-anchor="middle">⚠'
+                       f'<title>{esc(dd)} 합계 제외 {excl[dd]}행 (데이터 확인 필요)</title></text>')
+    if base_day in days:
+        bx = x(days.index(base_day))
+        out.append(f'<line class="base" x1="{bx:.1f}" y1="{T - 4}" x2="{bx:.1f}" y2="{H - B}"/>')
+    if ref is not None:
+        out.append(f'<line class="ref" x1="{L}" y1="{y(ref):.1f}" x2="{W - R}" y2="{y(ref):.1f}"/>')
+        out.append(f'<text class="reflabel" x="{W - R + 8}" y="{y(ref) + 4:.1f}">'
+                   f'{esc(ref_name)} {ref:g}{unit}</text>')
+    hits = []
+    for si, (ln, vs) in enumerate(series.items(), start=1):
+        pts = [(x(i), y(v)) for i, v in enumerate(vs) if v is not None]
+        if pts:
+            d = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+            out.append(f'<path class="ln s{si}" d="{d}"/>')
+            out.append(f'<circle class="dot s{si}" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4"/>')
+        for i, v in enumerate(vs):
+            if v is None:
+                continue
+            hits.append(f'<circle class="hit" cx="{x(i):.1f}" cy="{y(v):.1f}" r="7" '
+                        f'data-k="추이|{days[i]}|{esc(ln)}|{esc(metric)}" data-v="{v:.2f}">'
+                        f'<title>{days[i]} {esc(ln)} {esc(metric)} {v:,.2f}{unit}</title></circle>')
+    out.extend(hits)
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def legend(items):
+    """items = [(css 클래스, 이름)]"""
+    return '<div class="legend">' + "".join(
+        f'<span><i class="sw {c}"></i>{esc(n)}</span>' for c, n in items) + "</div>"
+
+
+def round_end_path(x0, x1, y, h, r=4):
+    """왼쪽은 각지고 오른쪽 끝만 둥근 가로 막대."""
+    if x1 - x0 <= r:
+        return f"M{x0:.1f},{y:.1f} H{x1:.1f} V{y + h:.1f} H{x0:.1f} Z"
+    return (f"M{x0:.1f},{y:.1f} H{x1 - r:.1f} Q{x1:.1f},{y:.1f} {x1:.1f},{y + r:.1f} "
+            f"V{y + h - r:.1f} Q{x1:.1f},{y + h:.1f} {x1 - r:.1f},{y + h:.1f} H{x0:.1f} Z")
+
+
+def stacked_hbar(rows, seg_names, seg_cls, unit, key, right_text=None, W=520, L=96, R=120):
+    """가로 누적 막대. rows = [(행 이름, [구간 값...], 툴팁 보충)], 구간 사이 2px 간격."""
+    ROW, BAR, T, AX = 40, 22, 8, 26
+    H = T + ROW * len(rows) + AX
+    tot_max = max(sum(v) for _, v, _ in rows) or 1
+    _, vmax, step = nice_ticks(0, tot_max * 1.02, 4)
+    pw = W - L - R
+    x = lambda v: L + pw * v / vmax  # noqa: E731
+    out = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img">']
+    t = 0
+    while t <= vmax + step / 1000:
+        out.append(f'<line class="grid" x1="{x(t):.1f}" y1="{T}" x2="{x(t):.1f}" y2="{H - AX}"/>')
+        out.append(f'<text class="tick" x="{x(t):.1f}" y="{H - 8}" text-anchor="middle">{tick_label(t, step)}</text>')
+        t += step
+    for i, (name, vals, extra) in enumerate(rows):
+        y0 = T + i * ROW + (ROW - BAR) / 2
+        out.append(f'<text class="rowlabel" x="{L - 10}" y="{y0 + BAR / 2 + 4:.1f}" text-anchor="end">{esc(name)}</text>')
+        nz = [j for j, v in enumerate(vals) if v > 0]
+        cum = 0.0
+        for j, v in enumerate(vals):
+            if v <= 0:
+                continue
+            xa, xb = x(cum), x(cum + v)
+            last = j == nz[-1]
+            if not last:
+                xb -= 2  # 구간 사이 2px 간격
+            shape = (f'<path d="{round_end_path(xa, xb, y0, BAR)}"' if last
+                     else f'<rect x="{xa:.1f}" y="{y0:.1f}" width="{max(0.5, xb - xa):.1f}" height="{BAR}"')
+            out.append(f'{shape} class="seg {seg_cls[j]}" data-k="{esc(key)}|{esc(name)}|{esc(seg_names[j])}" '
+                       f'data-v="{v:.2f}"><title>{esc(name)} · {esc(seg_names[j])}: {v:,.2f}{unit}'
+                       f'{esc(extra)}</title>{"</path>" if last else "</rect>"}')
+            cum += v
+        out.append(f'<text class="value" x="{x(cum) + 8:.1f}" y="{y0 + BAR / 2 + 4:.1f}">{cum:,.2f}{unit}</text>')
+        if right_text:
+            out.append(f'<text class="side" x="{W - 4}" y="{y0 + BAR / 2 + 4:.1f}" text-anchor="end">'
+                       f'{esc(right_text[i])}</text>')
+    out.append(f'<line class="axis" x1="{L}" y1="{T}" x2="{L}" y2="{H - AX}"/>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def strip_plot(q, spec_order, day):
+    """강종별 두께 편차(실측−목표) 점 그래프. 공차 ±범위 띠, 기준일·불합격·불일치 강조."""
+    W, L, R, ROW, T, AX = 1080, 96, 150, 54, 8, 30
+    grades = [g for g in spec_order if g in set(q["강종"])] + sorted(set(q["강종"]) - set(spec_order))
+    H = T + ROW * len(grades) + AX
+    tol = q.groupby("강종")["두께공차(±mm)"].first()
+    lim = max(q["편차"].abs().max(), tol.max()) * 1.1
+    _, hi, step = nice_ticks(0, lim, 4)
+    pw = W - L - R
+    x = lambda v: L + pw * (v + hi) / (2 * hi)  # noqa: E731
+    out = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="강종별 두께 편차">']
+    t = -hi
+    while t <= hi + step / 1000:
+        cls = "axis" if abs(t) < step / 1000 else "grid"
+        out.append(f'<line class="{cls}" x1="{x(t):.1f}" y1="{T}" x2="{x(t):.1f}" y2="{H - AX}"/>')
+        out.append(f'<text class="tick" x="{x(t):.1f}" y="{H - 10}" text-anchor="middle">{t:+.2f}</text>'
+                   if abs(t) > step / 1000 else
+                   f'<text class="tick" x="{x(t):.1f}" y="{H - 10}" text-anchor="middle">0</text>')
+        t += step
+    for gi, g in enumerate(grades):
+        rows = q[q["강종"] == g]
+        y0 = T + gi * ROW
+        tg = float(tol[g])
+        out.append(f'<g data-k="강종|{esc(g)}" data-v="{len(rows)}">')
+        out.append(f'<rect class="band" x="{x(-tg):.1f}" y="{y0 + 6}" width="{x(tg) - x(-tg):.1f}" height="{ROW - 12}">'
+                   f'<title>{esc(g)} 두께 공차 ±{tg:g}mm</title></rect>')
+        out.append(f'<text class="rowlabel" x="{L - 10}" y="{y0 + ROW / 2 + 4}" text-anchor="end">{esc(g)}</text>')
+        n_fail = int((rows["판정"] != "합격").sum())
+        out.append(f'<text class="side" x="{W - 4}" y="{y0 + ROW / 2 + 4}" text-anchor="end" '
+                   f'data-k="불합격|{esc(g)}" data-v="{n_fail}">{len(rows)}개 · 불합격 {n_fail} · 공차 ±{tg:g}</text>')
+        # 그리는 순서: 일반 → 기준일 → 불일치 → 불합격 (강조가 위로)
+        def rank(r):
+            return 3 if r["판정"] != "합격" else 2 if r["불일치"] else 1 if r["일자"] == day else 0
+        for _, r in sorted(rows.iterrows(), key=lambda kv: rank(kv[1])):
+            k = rank(r)
+            jitter = (int(str(r["로트번호"])[-4:]) * 37 % 100) / 100  # 로트번호로 정한 고정 흔들림
+            cy = y0 + 10 + (ROW - 20) * jitter
+            cls = ["pt", "pt today", "pt odd", "pt fail"][k]
+            rr = 3 if k == 0 else 4.5
+            note = ["", " · 기준일 생산", " · ⚠ 판정과 규격 불일치", " · 불합격"][k]
+            out.append(f'<circle class="{cls}" cx="{x(r["편차"]):.1f}" cy="{cy:.1f}" r="{rr}">'
+                       f'<title>{esc(r["로트번호"])} {esc(g)} ({esc(r["일자"])}) 편차 {r["편차"]:+.3f}mm '
+                       f'(목표 {r["_목표"]:g} / 실측 {r["_실측"]:g}) · 인장 {r["_인장"]:g}MPa · 판정 {esc(r["판정"])}'
+                       f'{note}</title></circle>')
+        out.append("</g>")
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def month_sections(res):
+    """7단계 그래프 4종 HTML."""
+    M, day = res["월"], res["기준일"]
+    days, lines = M["날짜"], list(res["라인별"])
+    std = res["관리기준"]
+
+    def common(col):
+        v = {s[col] for s in std.values()}
+        return v.pop() if len(v) == 1 else None
+
+    line_items = [(f"s{i}", ln) for i, ln in enumerate(lines, start=1)]
+    charts = []
+    for metric, unit, ref, ref_name, zero in (("생산량", "톤", None, "", True),
+                                              ("달성률", "%", common("목표달성률(%)"), "목표", False),
+                                              ("불량률", "%", common("불량률관리한계(%)"), "관리한계", True)):
+        series = {ln: [M["추이"][dd].get(ln, {}).get(metric) for dd in days] for ln in lines}
+        charts.append(f'<h3>{metric}({unit})</h3>' +
+                      line_chart(metric, unit, days, series, day, M["제외행"], ref, ref_name, zero))
+
+    # 표로 보기
+    head = "".join(f'<th class="num">{esc(ln)}<br>{m}</th>' for m in ("생산량", "달성률", "불량률") for ln in lines)
+    body = []
+    for dd in days:
+        cells = []
+        for m in ("생산량", "달성률", "불량률"):
+            for ln in lines:
+                v = M["추이"][dd].get(ln, {}).get(m)
+                cells.append(f'<td class="num">{"-" if v is None else f"{v:,.2f}"}</td>')
+        mark = f' <span class="badge warn">⚠ 제외 {M["제외행"][dd]}행</span>' if M["제외행"][dd] else ""
+        body.append(f'<tr><td class="nw">{dd}{mark}</td>{"".join(cells)}</tr>')
+    table = (f'<details><summary>표로 보기 (날짜 × 라인)</summary><div class="tablewrap"><table>'
+             f'<thead><tr><th>일자</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div></details>')
+
+    trend = (f'<section class="panel"><h2>11월 일별 추이 ({M["시작일"]} ~ {day})</h2>'
+             f'<p class="sub">이상 행을 뺀 값. 세로 실선은 기준일, 점선은 관리기준, ⚠ 는 합계 제외 행이 있는 날. '
+             f'점에 마우스를 올리면 값이 보입니다.</p>'
+             f'{legend(line_items)}{"".join(charts)}{table}</section>')
+
+    # 불량유형 × 조치
+    dt = M["불량유형"]
+    order = [c for c in ("스크랩 처리", "재작업(정정라인)", "등급 하향(B급)") if c in dt.columns]
+    order += [c for c in dt.columns if c not in order]
+    seg_cls = [f"s{i}" for i in range(1, len(order) + 1)]
+    rows = [(t, [float(dt.loc[t, c]) for c in order], "") for t in dt.index]
+    dt_head = "".join(f'<th class="num">{esc(c)}</th>' for c in order)
+    dt_body = "".join(
+        f'<tr><td class="nw">{esc(t)}</td>' + "".join(f'<td class="num">{v:,.2f}</td>' for v in vals) +
+        f'<td class="num">{sum(vals):,.2f}</td></tr>' for t, vals, _ in rows)
+    dt_table = (f'<details><summary>표로 보기 (톤)</summary><div class="tablewrap"><table><thead><tr>'
+                f'<th>불량유형</th>{dt_head}<th class="num">합계</th></tr></thead><tbody>{dt_body}</tbody>'
+                f'</table></div></details>')
+    defect = (f'<div class="panel"><h2>불량유형별 중량 (누계)</h2>'
+              f'<p class="sub">{M["시작일"]} ~ {day} 생산 로트의 불량 {M["불량건수"]}건, 조치별로 나눔. '
+              f'기준일 생산분은 {M["불량건수_기준일"]}건.</p>'
+              f'{legend(list(zip(seg_cls, order)))}{stacked_hbar(rows, order, seg_cls, "톤", "불량유형")}'
+              f'{dt_table}</div>')
+
+    # 교대조·근무
+    sh = M["교대조"].copy()
+    sh["_근무순"] = sh["근무"].map({"주간": 0, "야간": 1}).fillna(2)
+    sh = sh.sort_values(["교대조", "_근무순"])
+    p_today = res["_생산행"]
+    rows, side = [], []
+    for _, r in sh.iterrows():
+        today = float(p_today[(p_today["교대조"] == r["교대조"]) & (p_today["근무"] == r["근무"])]["_생산"].sum())
+        rows.append((f'{r["교대조"]} · {r["근무"]}', [r["생산량"] - today, today],
+                     f' (로트 {r["로트수"]}개, 계획 {r["계획량"]:,.2f}톤)'))
+        side.append(f'달성률 {r["달성률"]:.2f}%')
+    prev_name = M["시작일"] + " ~ 전날"
+    shift = (f'<div class="panel"><h2>교대조·근무별 생산량 (누계)</h2>'
+             f'<p class="sub">{M["시작일"]} ~ {day}. 진한 부분이 기준일 생산량. 오른쪽은 누계 달성률.</p>'
+             f'{legend([("prev", prev_name), ("s1", "기준일")])}'
+             f'{stacked_hbar(rows, ["전날까지", "기준일"], ["prev", "s1"], "톤", "교대", side, R=200)}</div>')
+
+    # 강종별 두께 편차
+    q = M["검사"]
+    grade = (f'<section class="panel"><h2>강종별 두께 편차 분포 (누계)</h2>'
+             f'<p class="sub">{M["시작일"]} ~ {day} 생산 로트 {len(q)}개의 실측 두께 − 목표 두께(mm). '
+             f'회색 띠는 강종별 두께 공차. 불합격은 인장강도 때문일 수도 있어 띠 안에 있을 수 있습니다.</p>'
+             f'{legend([("pt0", "11월 로트"), ("today", "기준일 로트"), ("fail", "불합격"), ("odd", "⚠ 판정과 규격 불일치")])}'
+             f'{strip_plot(q, ["SPHC", "SS275", "SM355", "DP590", "API-X65"], day)}</section>')
+
+    return trend + f'<section class="charts" style="margin-top:16px">{defect}{shift}</section>' + grade
+
+
 CSS = """
 :root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;
 --axis:#c2c2c2;--border:rgba(11,11,11,.10);--series:#257de0;--crit:#dc3c3d;--crit-bg:#fdecec;
@@ -389,6 +686,33 @@ td.bad{background:var(--crit-bg);font-weight:600}
 #issues h2{color:var(--warn-ink)}
 .empty{color:var(--ink2)}
 td.nw{white-space:nowrap}
+:root{--c1:#257de0;--c2:#f47230;--c3:#00b894;--prev:#b6d5f8;--band:#efefef;--pt:#b4b4b4;--odd:#fbb315}
+@media (prefers-color-scheme:dark){:root{--c1:#338ced;--c2:#e76624;--c3:#00a888;--prev:#1b3e6b;--band:#2a2a2a;--pt:#5e5e5e}}
+h3{font-size:14px;margin:14px 0 2px;color:var(--ink2);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw.s1{background:var(--c1)}.sw.s2{background:var(--c2)}.sw.s3{background:var(--c3)}.sw.prev{background:var(--prev)}
+.sw.pt0{background:var(--pt);border-radius:50%}.sw.today{background:var(--c1);border-radius:50%}
+.sw.fail{background:var(--crit);border-radius:50%}.sw.odd{background:var(--odd);border-radius:50%}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln.s1{stroke:var(--c1)}.chart .ln.s2{stroke:var(--c2)}.chart .ln.s3{stroke:var(--c3)}
+.chart .dot{stroke:var(--surface);stroke-width:2}
+.chart .dot.s1,.chart .seg.s1{fill:var(--c1)}.chart .dot.s2,.chart .seg.s2{fill:var(--c2)}
+.chart .dot.s3,.chart .seg.s3{fill:var(--c3)}.chart .seg.prev{fill:var(--prev)}
+.chart circle.hit{fill:transparent}
+.chart circle.hit:hover{fill:var(--ink2);fill-opacity:.25}
+.chart .seg:hover{opacity:.85}
+.chart .base{stroke:var(--axis);stroke-width:1.5}
+.chart .excl{fill:var(--warn-ink);font-size:12px}
+.chart .side{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+.chart .band{fill:var(--band)}
+.chart .pt{fill:var(--pt);fill-opacity:.8}
+.chart .pt.today{fill:var(--c1);fill-opacity:1;stroke:var(--surface);stroke-width:2}
+.chart .pt.fail{fill:var(--crit);fill-opacity:1;stroke:var(--surface);stroke-width:2}
+.chart .pt.odd{fill:var(--odd);fill-opacity:1;stroke:var(--ink);stroke-width:1.5}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
 footer{color:var(--ink2);font-size:12px;margin-top:24px;line-height:1.7}
 @media (max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}}
 """
@@ -527,6 +851,8 @@ def render_html(res):
 {breach_html}
 </section>
 
+{month_sections(res) if "월" in res else ""}
+
 <section class="panel" id="issues">
 <h2>⚠ 데이터 확인 필요 {len(issues)}건</h2>
 <p class="sub">원본 값을 고치지 않고 그대로 보여 줍니다. ‘합계 제외’ 행은 카드·표·그래프 수치에 들어가지 않습니다.</p>
@@ -554,7 +880,7 @@ def main(argv=None):
         day = date.fromisoformat(a.day).isoformat()
     except ValueError:
         raise SystemExit(f"오류: 날짜 형식은 YYYY-MM-DD 입니다. (입력: {a.day})")
-    res = aggregate(day)
+    res = aggregate_month(day)
     print_result(res)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render_html(res), encoding="utf-8")
