@@ -1,0 +1,20 @@
+# 원본 데이터는 올리지 않는다 (공개는 docs/ 만)
+데이터/
+*.xlsx
+*.xls
+*.csv
+
+# 비밀값
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# 파이썬
+__pycache__/
+*.pyc
+
+# 개인 편집기 설정 (내 PC 경로가 들어 있음)
+.vscode/
+.claude/settings.local.json
