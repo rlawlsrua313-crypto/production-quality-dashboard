@@ -9,7 +9,7 @@
 | 3. HTML 생성 | **완료** (2026-12-14) |
 | 4. 검산 | **완료** (2026-12-14) |
 | 5. git 초기화와 첫 커밋 | **완료** (2026-12-14) — 공개 저장소 생성·push |
-| 6. GitHub Pages 공개 | 대기 |
+| 6. GitHub Pages 공개 | **완료** (2026-12-14) |
 
 ## 완료한 일
 - 2026-12-14: 데이터/ 의 5개 파일·시트·열 확인 (prd.md 3절)
@@ -42,6 +42,9 @@
   - 비밀값 점검: .env·인증 파일 없음, API 키(AIza, sk-)·토큰·비밀번호 없음, 이메일·내 PC 경로 없음
   - 첫 커밋 488cae8, 공개 저장소 https://github.com/rlawlsrua313-crypto/production-quality-dashboard 생성·push
   - GitHub에서 파일 8개 확인, 데이터/ 없음
+- 2026-12-14: 6단계 완료 — GitHub Pages 소스 main 브랜치 /docs, HTTPS 적용
+  - 주소: https://rlawlsrua313-crypto.github.io/production-quality-dashboard/
+  - 확인: 빌드 상태 built, HTTP 200, 공개 페이지 내용이 로컬 docs/index.html 과 같음, 브라우저 화면 확인
 
 ## 결정된 사항
 - 2026-12-14 **Q1 불량률** = 불량중량 ÷ 생산량 × 100
@@ -64,4 +67,4 @@
 - 없음
 
 ## 다음 할 일
-- 6단계 GitHub Pages 공개: 사용자 확인 후 Pages 소스를 main 브랜치 /docs 로 설정
+- 계획한 6단계 모두 완료. 다른 날짜로 갱신할 때: `python 도구/make_dashboard.py <날짜>` → `python 도구/check_dashboard.py <날짜>` → 커밋·push
